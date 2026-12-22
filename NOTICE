@@ -1,0 +1,25 @@
+From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence
+Version 1.0.0
+
+Copyright 2026 Andrea Lelio Ciampolillo (original project contributions only).
+The original project software is provided under the Apache License, Version 2.0.
+The manuscript in paper/ is separate from the software license.
+The article text and PDF (paper/p1.tex, paper/p1.pdf) are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/.
+The proofs, code and manuscript were produced with generative AI under the
+author's direction, as described in README.md. No endorsement by upstream authors or reviewers is implied.
+
+Wilson Yang–Mills source distribution
+yang-mills-group/OpenAI-YM-20261028
+Revision 3456e5e75cf8d4cd558955a5c7638fba2d68f464
+See sources/YM-LICENSE, sources/YM-NOTICE, sources/YM-THIRD_PARTY.md and
+sources/third_party_licenses/. The local kernel.lean adapts VerifyJoint.lean.
+Changes are listed in its file header.
+
+The ten unmodified Git source snapshots in sources/*.pack retain all upstream
+copyright and license notices, including file-level exceptions. Restore them
+with python3 replay.py prepare. Original repositories, commits and pack hashes
+are listed in metadata/sources.json. See docs/PROVENANCE-SOURCE.md.
+No copyright over third-party sources or the prior mathematical criterion is
+claimed.

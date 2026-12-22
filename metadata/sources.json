@@ -1,0 +1,52 @@
+{
+  "YM": {
+    "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028.git",
+    "sha256": "f7f7e56dfd8dbe177c06de3f67685fb74ca2a115f59927a1fdd76fb1bc146d03"
+  },
+  "plausible": {
+    "commit": "e12c1910fe855cbfc38803cd4e55543906d5fa62",
+    "url": "https://github.com/leanprover-community/plausible",
+    "sha256": "39d080ababbcf4d07ba41ea5ef6c8cdb1df59a67667437c86dc30cb3b6636a00"
+  },
+  "LeanSearchClient": {
+    "commit": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "url": "https://github.com/leanprover-community/LeanSearchClient",
+    "sha256": "c2f9ff16cb418f84de49250624281bbbb47f280e6ab0bda4f4d98346904032d9"
+  },
+  "importGraph": {
+    "commit": "7e9612bf0b9ee66db3cb5b9988a35afc706f5a12",
+    "url": "https://github.com/leanprover-community/import-graph",
+    "sha256": "d13bf650f3ce2976ab10026d9edb2fae80fdf357e50169b6efec88ccd1d570f7"
+  },
+  "proofwidgets": {
+    "commit": "6e311e2a844da9b2cc3971187df2fe0066947b93",
+    "url": "https://github.com/leanprover-community/ProofWidgets4",
+    "sha256": "5e8da727daedaef9ce91676ed1f9ded0c0a3e33929c78edf7617a839c47119da"
+  },
+  "aesop": {
+    "commit": "a7dbf0c63b694e47f425f3dcddbc0e178bb432d3",
+    "url": "https://github.com/leanprover-community/aesop",
+    "sha256": "c83ecedb94fb576e79419bff346ae1ca2073f70921d3d567140551c4cc97861d"
+  },
+  "Qq": {
+    "commit": "38d591e778f100aec9762bb582f9c7f55f50e9dc",
+    "url": "https://github.com/leanprover-community/quote4",
+    "sha256": "7d950b311e033fc85ff5e08a8dbf97b85a775d404ce0ea66abcc6b8f8961a778"
+  },
+  "batteries": {
+    "commit": "023ce7d62a0531e22a5331e20b587817a80d49ff",
+    "url": "https://github.com/leanprover-community/batteries",
+    "sha256": "d99c97333634b2e8b71b0fde5898d84857dac8a2257053465543c276824c5b6c"
+  },
+  "Cli": {
+    "commit": "88679d088c9720c27ebdf2ba4dafe17341747f94",
+    "url": "https://github.com/leanprover/lean4-cli",
+    "sha256": "19bc38dd94a69cc53d682799f67023008ac910d65063799da2caffc00d24bb88"
+  },
+  "mathlib": {
+    "commit": "81a5d257c8e410db227a6665ed08f64fea08e997",
+    "url": "https://github.com/leanprover-community/mathlib4.git",
+    "sha256": "3f65018bf271e30cbb0bda644b957fea3e755de3d619d937d49f5d14cc47f2e3"
+  }
+}

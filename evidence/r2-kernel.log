@@ -1,0 +1,7 @@
+P1_AXIOMS YangMills.PurityGap.Packet5.ConditionalEndpoint.everyActorOpenBand_of_mcircleAlong [propext,
+ Classical.choice,
+ Quot.sound]
+P1_AXIOMS YangMills.PurityGap.Packet5.ConditionalEndpoint.everyActorEndpoint_of_mcircleAlong [propext,
+ Classical.choice,
+ Quot.sound]
+P1_KERNEL_PASS roots=2 project=1519 external=3696

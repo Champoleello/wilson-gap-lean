@@ -1,0 +1,15 @@
+theorem YangMills.PurityGap.Packet5.ConditionalEndpoint.everyActorEndpoint_of_mcircleAlong : ∀ {g : GaugeGroup}
+  (C : Family g.core) {S : Table C.book} {f : Extraction.Order} (F : Spec.Final C f S) (L : Almanac F) {t₀ : ℝ},
+  McircleAlong (wilsonFamily C) t₀ →
+    have Δ := Real.log (63 / 32) / t₀;
+    ∀ (i : F.α.space.X),
+      (L.actors i).momentum.region (halfBand Δ) =
+          ((innerSL ℂ) (L.actors i).operators.vacuum).smulRight (L.actors i).operators.vacuum ∧
+        (L.actors i).momentum.region (forbidden Δ) = 0 ∧
+          ∀ (x : (L.actors i).operators.H.space),
+            ⟪(L.actors i).operators.vacuum, x⟫_ℂ = 0 → ((L.actors i).momentum.region (highBand Δ)) x = x :=
+fun {g} C {S} {f} F L {t₀} hMc =>
+  every_actor_endpoint L (rate_pos hMc.left) (everyActorOpenBand_of_mcircleAlong C F L hMc)
+'YangMills.PurityGap.Packet5.ConditionalEndpoint.everyActorEndpoint_of_mcircleAlong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,2966 @@
+{
+  "lean": "Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)",
+  "mode": "quick",
+  "modules": {
+    "CenterBox": {
+      "object": "f3aec5f130315570624994648db5ea03df120dcd641652ff8ca7f48092613835",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.loop_eq",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.loop_subexp",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.fixed_box",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 6.52,
+      "source": "cbeeff1c17c0a81cc1797b079ff67ed6b8eedc7ec271923aa4323200f9f60941",
+      "warnings": 0
+    },
+    "CenterConvolution": {
+      "object": "fbbe11a81d20f4caf19db0e5241b123678a7172cc13de5a8925bfaa0a33ebe15",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.power_add",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.power_symm",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.power_invariant",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 9.24,
+      "source": "b311781afefb3f7530f8327091b9369d4590f54620e3aa513c70b00f3f9491e8",
+      "warnings": 0
+    },
+    "CenterCycle": {
+      "object": "fb8939029d13341a8be32fc967ea79b8feb5a49bc73a2980f371ad8aa5c6f6e0",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.closed_succ",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.loop_power",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.loop_even",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.39,
+      "source": "42091281db3f87dafc647504d43f6445bad6a469ee90b9344618b225ac65ce98",
+      "warnings": 1
+    },
+    "CenterEscape": {
+      "object": "681e00b184ccbef5490cf560c57976db16ca0604cd164f02fde5049e53ca209f",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.fixed_X",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.fixed_defect",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.escape",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.log_lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 6.01,
+      "source": "0f3360337dbfde59f1abcbd77822ebe3be3d9604e7a0d0afda225eaad23dfca3",
+      "warnings": 0
+    },
+    "CenterFlips": {
+      "object": "e645a689b909b60011ec6e2b150ea17bc2a20de3c657cc946fd85c01ade88a2a",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.spatial_flip",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.kernel_flip",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.flip_preserving",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.93,
+      "source": "6f7d9a9509c3dbce79f8f89e5554e7609f2128a7f49f95c7b877bc6756e0843b",
+      "warnings": 0
+    },
+    "CenterLoss": {
+      "object": "5ab3f2b332c40f4e18604ae55dbfef96fdfc604399b7f156c621cbafeab73376",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.subexp",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.dominated",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.loss",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.29,
+      "source": "cdc805d80a5e6a72a4e807c3604e5ef0268b49f835d2be70d22902b4d7aecc71",
+      "warnings": 0
+    },
+    "CenterMass": {
+      "object": "18fad29185f0b594e0a8ad58a2836ae0a09fb5c67e0cbe5db4b40f1c38867b65",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.cs",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.mass_loss",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.45,
+      "source": "e4f862de6f6f14b71e5ecdef56116cb2ffb8a718a67746d15e77a40a3ae495b8",
+      "warnings": 0
+    },
+    "CenterMatrices": {
+      "object": "0c199a078d6ca4c26c4c375dff016ee5b018530bc05b6beeb1bf22af3a833243",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.defining_minus",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.minus_central",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.28,
+      "source": "c30b8f82ff1e295a810cffa8db359727bfe2b63b5a46edcc5a3415e981c3d7de",
+      "warnings": 0
+    },
+    "CenterOrbit": {
+      "object": "7e767791b67808c2bb441d6d5f6c734dc0573517f72a633954776c4326b1b654",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.orbit_trans",
+          [
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.line_flip",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.missing_cut",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.09,
+      "source": "6d764e162b177192699596eaf0b9704e184907c110d98e96977a1d71eda20274",
+      "warnings": 0
+    },
+    "CenterRank": {
+      "object": "e13c578d57b837eee4749f30254297e50281080a8de8557b59d37386882e41d5",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.matrix_obstruction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.53,
+      "source": "ec1002376c62e909b8e069d4bf192405d7aed0f464edf584f362f920a4bcbe5c",
+      "warnings": 0
+    },
+    "CenterSU2": {
+      "object": "621d0f1b100100ff9a75af50b8356f219284865441be0d024180c34f92236ca5",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.finite_obstruction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.escape",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.witness_diverges",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.original_witness_diverges",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 14.5,
+      "source": "6a0d86be796ae43af54d37bb39313ad9c03d0f3700f984894f2c3c1681971947",
+      "warnings": 0
+    },
+    "CenterSeparation": {
+      "object": "a85235aee1e37b2b88ebe19e401b7782e7259456f8930b0686b6dc71a22732fa",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.minimum_spec",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.integrated",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.join",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.chained",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.separate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.29,
+      "source": "5f400a10cbaa6e79f362a9d7d58566d8e56656d851cfd305dacdf79cd389fe54",
+      "warnings": 0
+    },
+    "CenterTrace": {
+      "object": "3a257608f7f6e23630055a8611df5ccbc32cf0a1cd874f2dbba60fba50d0b379",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.decay",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.cube_log",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.near_pure",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.58,
+      "source": "7e660563eed158d885bc0f0bf5f31b7b0f05111d6ac5b2953b931b3fbbc17483",
+      "warnings": 0
+    },
+    "CenterWilson": {
+      "object": "83e49c1400d799e174381364f80f2e22c09f8f145aa0ab17d392c4c003c22b4b",
+      "queries": [
+        [
+          "YangMills.PurityGap.Center.zero_pair",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.cost_zero",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.wilsonBarrier",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Center.wilson_symm",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.3,
+      "source": "cdb1c20512e5f07efbbdf9404289039de91bf49be462e4e15a93ddac1864a3d8",
+      "warnings": 0
+    },
+    "CofinalEndpoint": {
+      "object": "978dcb6ed09bf7847fe04ed561ced4ccd5c73dff5b73156498688bac9cd99d40",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rows.row_of_seed",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.trace_of_row",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.trace_of_hits",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.gap_of_hits",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.gap_of_certificate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.gap_of_certificate_hits",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.02,
+      "source": "933bf34f765d3b81cda4fcb8b0d94cec66fa8bd1f16791e736594dbe7a625b97",
+      "warnings": 0
+    },
+    "CofinalRows": {
+      "object": "fd369663c8977526160ceb7dee87ddf5eddb3be1f02d124664de7b4661bb5593",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rows.meet",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.selectVolumes",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.often_not_late",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.diagonal_not_often",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 1.39,
+      "source": "acb0e4c062dd8fed9dcf1bf968090a7f37b226cd3cc23eed493b460a36a437ef",
+      "warnings": 0
+    },
+    "ConditionalActorEndpoint": {
+      "object": "d5bbe77cc9a2372d5917245ca1dbe11cf015fdc7a9fd4a4fb6bbeb33b6b974fb",
+      "queries": [
+        [
+          "YangMills.PurityGap.Packet5.ConditionalEndpoint.everyActorEndpoint_of_mcircleAlong",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.81,
+      "source": "f9b9c9ae24eb098fbc263769572e43cc1fca45c940ab3d12e3d11ee67cb0072e",
+      "warnings": 0
+    },
+    "ConditionalEndpoint": {
+      "object": "28a17d3887911a6c8196772a359e05cb3e4d6a29cdf50b1b97e95c46ac79bdbc",
+      "queries": [
+        [
+          "YangMills.PurityGap.Packet5.ConditionalEndpoint.actualBrick_eq_sparseBrick",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Packet5.ConditionalEndpoint.sparseRow_of_cover",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Packet5.ConditionalEndpoint.finiteBudget_of_cover",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Packet5.ConditionalEndpoint.everyActorOpenBand_of_mcircleAlong",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 13.84,
+      "source": "a8f0cbac541a60d13f3ba445228033236324241109d058f7da188cf9c07049eb",
+      "warnings": 2
+    },
+    "ExchangeCertificates": {
+      "object": "6e11c60d9b4ccbfd30c730f5129f194715cc9a4add5f4e6685745ae883bdd2d3",
+      "queries": [
+        [
+          "YangMills.PurityGap.Exchange.cert369",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert115",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert67",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert53",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert48",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert46",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert45",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.chain44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cert44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 3.92,
+      "source": "d25867ead14505c58a2a9ac5f7015546b83cef763e34e1074d62ccf66bcf921f",
+      "warnings": 0
+    },
+    "ExchangeScalar": {
+      "object": "769584a8b3748e81e228dac76e7f0e221a653dbaa24bea97e9d5756eb3f067c9",
+      "queries": [
+        [
+          "YangMills.PurityGap.Exchange.cancel",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.groundWeight",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.growWeight",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.doubleWeight",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.34,
+      "source": "8b8f66504f3547f02b9393dc40bcf2b66bee67b583a0613089668990de31814e",
+      "warnings": 0
+    },
+    "ExchangeThreshold": {
+      "object": "766a3495e1aa317910292ade8bcf12a5350c104d9fd3e0a78d3c15219d950853",
+      "queries": [
+        [
+          "YangMills.PurityGap.Exchange.seed_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.along_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.amplify",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.amplifyRow",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.amplifyAlong",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.amplifyOften",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.threshold44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.52,
+      "source": "d63fea8ae6f45ced1ab6d192b39ad6759b4ce86f4922f7bf4cea513aeaee53aa",
+      "warnings": 0
+    },
+    "ExchangeWilson": {
+      "object": "be53d657dd126bfbfb8e1767f75b86782549eaaca2541f930b70e273939564c3",
+      "queries": [
+        [
+          "YangMills.PurityGap.Exchange.directional_defect",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.cube_step",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.chain_weight",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.recovered",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Exchange.defect_eq_log",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.52,
+      "source": "d94ad2f62575cf3f47ebe3251496067e361f4f7559ffffd0ac2c7c11545e0c8d",
+      "warnings": 0
+    },
+    "FiniteSeedGap": {
+      "object": "996173a48fad8540ddb36468f4f3426a878dcd881d8a98be36e67b6069a943f9",
+      "queries": [
+        [
+          "YangMills.PurityGap.FiniteSeed.log8191",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.FiniteSeed.traceTail",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.FiniteSeed.finiteEnergy",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.FiniteSeed.witnessBox",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.7,
+      "source": "dfd9dd7a6b188894d32b5e909e4b9b8b5f38c574716f99742cd32fc9efbd269b",
+      "warnings": 0
+    },
+    "FixedCriterion": {
+      "object": "07e227f3bc316a89b7692e287ec05ef624098edf79a6d5a9f363595653dffeee",
+      "queries": [
+        [
+          "YangMills.PurityGap.Saturation.integer_uniform",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.integer_recurrent",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.escape_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.52,
+      "source": "daab295d6dfb2f05ada9041127c50e3fac6e3f61a25c134984e87f94d1d5b84e",
+      "warnings": 0
+    },
+    "FixedSU2": {
+      "object": "38711927b501b69be49f670ebf497e94beb04aa5ca1d7a700ea71fd540d83eb1",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.one_integer",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.selected_integer",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.all_late_integer",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.alternative",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 17.48,
+      "source": "41eb56a02445f95a62ca04b4388041cde3d120eeb05e883068e3e428a158955f",
+      "warnings": 0
+    },
+    "FixedScales": {
+      "object": "59ff0a846f758f3dc427c178e75666b740cfdda7c2729978c79fac5b418f7980",
+      "queries": [
+        [
+          "YangMills.PurityGap.Saturation.saturate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.uniform_tail",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.recurrent_tail",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.33,
+      "source": "90f373322bdc98389f76c5055f11670392fdd7fa808b9c9468f3bd23cc458675",
+      "warnings": 0
+    },
+    "FractionCertificates": {
+      "object": "8129845b5005579d8bdd7c4c3ec8f39758657cf0c3efa2878537c3e252ef6bca",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.cert18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.cert20",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.cert44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.cert500",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.cert4097",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 3.12,
+      "source": "19dfa10f6a9bc913074628a483dbd1f4793d6b060e105ff904f814c1d190da73",
+      "warnings": 0
+    },
+    "FractionChain": {
+      "object": "bad2b314713063932500d0251f4c721658ce18486fe730187d27cfdefc9e1b6c",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.start",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 1.94,
+      "source": "099a8fe8d56e0313dfc03d7f665d83f00935c911c0aeb850714a5b367b108f84",
+      "warnings": 0
+    },
+    "FractionDirection": {
+      "object": "91dc93075471f65a28124c559c06963e6733f8cb893cc85d353af161697cff00",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.exchange",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.directional",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.92,
+      "source": "9bb72d8cb0d43ac1e14785eb28193c035605dd1701aa0bb1b9ec76960d694bb4",
+      "warnings": 0
+    },
+    "FractionEndpoint": {
+      "object": "4b4ca82e9d0dbac5e670fad8c0c7f4dae2ee99362d08a6656cb5f159c3f9ff77",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.refine_row",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.uniform18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.often18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.gaps",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.gap18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.gap44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.gap_original",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.07,
+      "source": "0a365328f53615f2f2fcf43a4fdc838eef91b2652693945001120aee59c84f08",
+      "warnings": 0
+    },
+    "FractionLarge": {
+      "object": "d3c8ed2e41b226022fb7120e0acdf69cedc187642c2d6a261233691a96bcea8f",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.finite",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.large18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.89,
+      "source": "2836ba417e4695208b740ffb4e252cf7b52d9f746571c74484abe2772ae39e32",
+      "warnings": 0
+    },
+    "FractionSU2": {
+      "object": "76e176dd21b44c45fd796c14a40d6444d4f8eb07a1b58fbbdbd926fd5a37c9a2",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.groupData",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.sees",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.floor18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.everyPhase18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.faster",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.gain",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.selected18",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.physical_reduction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 8.14,
+      "source": "173c40fe734c423668f3441e8571bb492e3e632be56128f3fd914791907e8d3b",
+      "warnings": 0
+    },
+    "FractionScalar": {
+      "object": "cf39c913585c3a0fa9d04aa956995ac343be7603d641f33b41e3f716e8650855",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.cancel",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.ratio_strict",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.compare",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.5,
+      "source": "d6765f415b7907c3cca2b0644135b61c663a39693112dd97fe6c913faed28e5b",
+      "warnings": 0
+    },
+    "FractionTime": {
+      "object": "54a695ebdf44d263c666eb6dd814fce81ff451b1c9cffddaa1ddf52dadeebaf6",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.interpolate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.round_down",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.powers",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.79,
+      "source": "b0edbfd1120a2020da1cd3f97c8e702bd092f6593d7857028508604810dba5cc",
+      "warnings": 0
+    },
+    "FractionWilson": {
+      "object": "f959147c75efcee2189623c82595f0bd529681c4d0e6d504d6f01121cd8edb1c",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fraction.length_bound",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.spatial",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.finite_step",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fraction.bound",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.34,
+      "source": "5d3b05a52a23eb8a02395a91b67a91db5f90d2c659e96e5cf42ef1c365d9b6eb",
+      "warnings": 0
+    },
+    "FundamentalBox": {
+      "object": "a231da21c8a7c44c2a1eee4a7c8247c24f8f51a45a4d0236eefe366b3019d988",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fundamental.finite_positive",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Fundamental.obstruction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.17,
+      "source": "bc3cd777de6397b6140b1ee400fbf94714264622f113200651680b5f4bba1cc5",
+      "warnings": 0
+    },
+    "FundamentalSU2": {
+      "object": "251a868e274a70828a4ae66aab318888d6eb11bd02017568892be0503cf6ce69",
+      "queries": [
+        [
+          "YangMills.PurityGap.Fundamental.everyPhase",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.88,
+      "source": "7d947ab4ab477686635f47a7712d3363e77e94f73747493d3523147f1308ee1a",
+      "warnings": 0
+    },
+    "GibbsCanonical": {
+      "object": "f1f51d621b83d7a50306bdb5f41ff5b41a154c0108449e7d7d82ff6983d57e24",
+      "queries": [
+        [
+          "YangMills.PurityGap.Gibbs.energy_range",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.expected_tangent",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.canonical",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.Law.antitone",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.36,
+      "source": "bde0a7260d3036f86c9ba79823d60be47f323a9ef7400b7a785f13314442dff8",
+      "warnings": 0
+    },
+    "GibbsCriterion": {
+      "object": "1a4229679fd0563ab7cb66176bff3c94ef19534c0213642f3fea84de7112cce7",
+      "queries": [
+        [
+          "YangMills.PurityGap.Gibbs.depth_ok",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.grid_of_seed",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.seed_of_grid",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.along",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.often",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.exists_cap_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.exists_often_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.98,
+      "source": "47318f0d02b0f9a787b12bcaef27fbd245eacf582d0b70bc8c51a099a0e4f01b",
+      "warnings": 0
+    },
+    "GibbsGrid": {
+      "object": "c0c3cc7f4a2fec620cf7cdf43d66cc85265379495aaa60328cfe69927ac29139",
+      "queries": [
+        [
+          "YangMills.PurityGap.Gibbs.Law.grid",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.width",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.bracket",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.precision",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.upper_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.lower_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.certified",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.09,
+      "source": "f0e1e24cd080ebb4a63d96c7b36b6541d2ba7d4178f054d879a224d356277699",
+      "warnings": 0
+    },
+    "GibbsSU2": {
+      "object": "2771c089453456572f3755fa579f441eaf444decaf905259f76d1a38c8b09239",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.finite_positive",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.everyPhase_grid",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.selected_grid",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 7.38,
+      "source": "3a0c6482a53b988466e5fddaaa508c6f5c0586e1a04eff984eb6145bbcefd3df",
+      "warnings": 0
+    },
+    "GibbsWilson": {
+      "object": "d083cf208805063a528dce3d7ab52c51ab80faa5f77d7a84406d4f4b5e486651",
+      "queries": [
+        [
+          "YangMills.PurityGap.Gibbs.finite_region",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.positive_example",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.energy_limits",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.wilsonLaw",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.meanEnergy_limits",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.wilson_bracket",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.wilson_strict",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Gibbs.wilson_width",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 6.81,
+      "source": "a355f712b593952e539f929516f595ed5b167f662df30d1c2b6b9a3d743e7717",
+      "warnings": 0
+    },
+    "LowerMesh": {
+      "object": "ea1bf9d3bd36d6807feccd87127fd38a3568fa6e8bc1b69ee1a4589e8f3d34d1",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rows.shrinking",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.floor_of_selected",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 1.77,
+      "source": "d56a1f8faeee798a7e2879176ad9f337cb1e585085bb03c1ac208a7376b70ac8",
+      "warnings": 0
+    },
+    "MixingAction": {
+      "object": "fd3141049cad6c90ecb8e0aacaf3f714873a77a40dc0c5179a36d7c7f6caa781",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.joint",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.independent",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.marg",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.act_cont",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.affinity_eq",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.adjoint",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.act_twice",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.energy",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.57,
+      "source": "b235ee9f6d6a48958a4476cc3718a14849cb0f989e5181b3397ec5b1bc845005",
+      "warnings": 0
+    },
+    "MixingBounds": {
+      "object": "3949d6aeba61112cab7a3867448e01a2660e777c60b605033e21135e48ea97aa",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.product_lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.overlap_le",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.act_le",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.energy_ge",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.product_upper",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.sufficient",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.necessary",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.26,
+      "source": "aead2847b8da5194a05bae57ebe9537c172bbe1abeff9be2d05c280f82c5c9db",
+      "warnings": 0
+    },
+    "MixingCriterion": {
+      "object": "1ba4a0fb45f6e404f5ec1063afad7ee562e66bf773b24dabba3d3ef686a9b349",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.test",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.iff_uniform",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.iff_recurrent",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.97,
+      "source": "896db9e3eaf407bf8e15bb722fb81bc87f8e520aca56db713841772c64325127",
+      "warnings": 0
+    },
+    "MixingDensity": {
+      "object": "3b25e801dcfa3fc031dfb07eb7d3d385f9bded9383be5db05de5ffc8d9aea7ab",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.tv_nonneg",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.hellinger",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.41,
+      "source": "362bea488b5b55a188a4e55ddb303c02cea36918138fe1a939d55f0e3c06d024",
+      "warnings": 0
+    },
+    "MixingLoop": {
+      "object": "4d1d308916ac2c3fe1264b8d40b2bf45411984f36333ffe037e067cd6483c36d",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.scale_mass",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.scale_convolve",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.wave",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.power_nn",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.half_wave",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.ratio",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.12,
+      "source": "053cffb9106c6cad4c02ec4a89b7755f0a40923c5175f1f6c77980fdbd5f4045",
+      "warnings": 0
+    },
+    "MixingOpposite": {
+      "object": "a45afcee267b4e1bd5f4a5c7a734f91c1f9fcb2547123f0aba0596b1e2436053",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.marked_succ",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.close_last",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.cut",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.evaluate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.33,
+      "source": "3fbfecf094a6813fa5c2fdc33b51dd0a8367f02a19779e5fad21c3807bd8db6a",
+      "warnings": 0
+    },
+    "MixingResidual": {
+      "object": "496a9033aaf9a85f9bb4d34cd3068427c6aba00565c5f5a5bb77f5ff0441bb19",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.residual_cont",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.captured_bounds",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.slice_decomposition",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.variance",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.sandwich",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.27,
+      "source": "14997f8781ca150ec2334e101de73d7466c28d7869adbfe601d7f1aeb5dc3a3d",
+      "warnings": 0
+    },
+    "MixingSU2": {
+      "object": "f1dee95b63f4f463c7c59ce1ef95b955e2d48d5bee5d73e03fe6a9ef73fc0515",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.mixing_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.selected_mixing",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.all_late_mixing",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.open_problem",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 8.91,
+      "source": "3cb051de8c789e33f5bb34e31e32079919262b644be03d7733d393117d7dbc00",
+      "warnings": 0
+    },
+    "MixingWilson": {
+      "object": "fec1c7cd9fc1ceb44ec573ea51c6f582bd07eeeba471661e126f9e8b55eb8b12",
+      "queries": [
+        [
+          "YangMills.PurityGap.Mixing.log_lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.log_upper",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.finite_test",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Mixing.at_half",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.05,
+      "source": "e1f5a971a6d60bdcedbd6c245eab2aec66d3240dcce27ea9e5ff4f3dbc3532f7",
+      "warnings": 0
+    },
+    "PhysicalFloor": {
+      "object": "f50bcbea418236b15906cda623d51cf20686776992b97becc7e31c441182e695",
+      "queries": [
+        [
+          "YangMills.PurityGap.ProbeGap.visible_of_limit",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ProbeGap.incompatible",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ProbeGap.physical_floor",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.89,
+      "source": "5798dcb2c39762805bd2249750023877ee8ca15411948751e9438ebdf1fc5074",
+      "warnings": 0
+    },
+    "RateEndpoint": {
+      "object": "3357693e773f69d4eac83025c8cc16db4759b6474683a04aef43a1a4207e8f87",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rate.native",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.gaps",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.seed_hits",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.hits44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.hits_of_along",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.improved",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.improved44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.comparison",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.02,
+      "source": "03461bb948705f35d07538709dc87ec6d03dd6d27b1c50822f2b938196d340cc",
+      "warnings": 0
+    },
+    "RateSU2": {
+      "object": "14d9c8783299475eda2cb703536762d9fdcc98dda2a101b8e5b9f9ecae945bde",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.improved",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.improved44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.selected_improved44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.concrete_reduction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 7.62,
+      "source": "436ad5a966558e686426943b588c3f0fb427258eb108663c7111bb9802d234a9",
+      "warnings": 0
+    },
+    "RateScalar": {
+      "object": "79e5dfa9799ca6d3ed2d124c56be1fbd713eaf5705df42e1b2f4f4a257ddbb1d",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rate.step_poly",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.cycle",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.weight_iff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.exp64",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.absorb",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 2.81,
+      "source": "a3aa1af7ed82d821b5a5cfc283f41c14468d84446f45f7cf8c6794de458f0b20",
+      "warnings": 0
+    },
+    "RateTransfer": {
+      "object": "ce59e759e5a0424d9d9687282d7cdb71840ebd83841c8cf1a21e66ac4012b2bf",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rate.recursion",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.envelope",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.finish",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.late_decay",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.78,
+      "source": "a0cf91fdda37acc532167f24064b7f5005728863bc6c9026ec3936b4ace46028",
+      "warnings": 0
+    },
+    "RateWilson": {
+      "object": "7ef68e0c29682c4de05c8ec150114867cda3e253113c30320f43499479de65d9",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rate.initial_of_seed",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.initial_of_chain",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.initial44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rate.actual_decay",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.34,
+      "source": "0e04f508fffdfe03bf112ebfa82de26d72306f84f0f7d6dcef150a09b7cb561b",
+      "warnings": 0
+    },
+    "SU2Cofinal": {
+      "object": "04727b4d4fb2065fa2dce8a7a131639081421481b3a6f40d0bfd978a6128726a",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.select_of_often",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.select_of_certificate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.exists_family_with_reduction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.everyPhase44",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 12.04,
+      "source": "069c4fdbef2ec662ad955a8af026b446aa5609231fbcd78b9599cc98ae14fa28",
+      "warnings": 0
+    },
+    "SU2Endpoint": {
+      "object": "2413be19bf63c00b01d0e66b91cad7acc77f9c5124fe2440a9f064fadbb5a668",
+      "queries": [
+        [
+          "YangMills.constructed",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.su2Simple",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.gauge_eq",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.everyPhase",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.context_exists",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.example_at_full_order",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 26.89,
+      "source": "3f4b93c9459de9f64d09ec60d9ea9e637a9287ec7b7004dc673f8293cfa6e30f",
+      "warnings": 0
+    },
+    "ScaleSaturation": {
+      "object": "a5740a737625329d6c513880f115f04c26e64add5f9048cbe4a88358cdda0fd1",
+      "queries": [
+        [
+          "YangMills.PurityGap.Saturation.error_small",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.whole_tail",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.propagate",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Saturation.all_larger",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 7.15,
+      "source": "ee00ee7f60ffe5001c9fd47dee10075d347f8463fc4c9836e88b036e1794b449",
+      "warnings": 0
+    },
+    "ScheduleBudget": {
+      "object": "5ba3228b53e1c21598d4ff7c2fb3f20fecc3dd081d87e1c5f78ea25db0e3b05b",
+      "queries": [
+        [
+          "YangMills.PurityGap.ScheduleBudget.period_bounds",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.midpoint",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.spend",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.telescope",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.base_step",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.beta_lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.beyond",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ScheduleBudget.at_cutoff",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 3.47,
+      "source": "983f0ea3af0935db441ebf42271bcaa5347783c71ae00481525a1a33cc0b70d8",
+      "warnings": 0
+    },
+    "TraceDecay": {
+      "object": "3cfa86c2867311acefd18810ba293dd3047b18b321e869cb0427a26964598de2",
+      "queries": [
+        [
+          "YangMills.PurityGap.ProbeGap.positive",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ProbeGap.decay",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ProbeGap.slope",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.23,
+      "source": "a82982e7c556a4641fd4bae911f1c9f8d5508b84445ce7df9d6998da1ff73ffc",
+      "warnings": 0
+    },
+    "TraceEndpoint": {
+      "object": "d5db73cac6f5293571b4b81be10d514e2744447ae20bb19f1d3edf11406add1d",
+      "queries": [
+        [
+          "YangMills.PurityGap.Rows.traceBudget",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.mean_nonneg_of_trace",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.band_of_trace",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Rows.gap_of_trace",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 9.31,
+      "source": "4632b5ad1f7b370c5fce5c2a8b822a31a0ca3696673df64366f29cdd5db5528a",
+      "warnings": 0
+    },
+    "TraceSpectrumGap": {
+      "object": "ccd4e3f8a6ce0a4953bda8639ebca1c910fadc42b31190911b6fe20e52a890d4",
+      "queries": [
+        [
+          "YangMills.PurityGap.ProbeGap.low_null",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ProbeGap.nonzero_measure",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.ProbeGap.finite_ceiling",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.84,
+      "source": "6bd3a0cd4e2b047e79a967ed7791c2bf6ff4d94d0021aa90113ec4cb8b973a99",
+      "warnings": 0
+    },
+    "WindowEndpoint": {
+      "object": "b8f0e94c26a0dee04a503ac151dbdbca0ffa9aa0d264fce7e9e190a7670bf59f",
+      "queries": [
+        [
+          "YangMills.PurityGap.Window.close_gap",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.exact_log_gap",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.exact_prescribed",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.55,
+      "source": "4247dfa1950fead8d50e847fca23fae0ad49aa5d07b868aa2f50c60c65a9044a",
+      "warnings": 0
+    },
+    "WindowFloor": {
+      "object": "58987c4cb4c5d021ed03b392f089528c086e9d8ac29a11312291a29cfa2a9b34",
+      "queries": [
+        [
+          "YangMills.PurityGap.Window.slope_mono",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.ceiling",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.at_period",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.65,
+      "source": "e000589b252772d81dfc9177cca6a729ca025f9ad6bfa8ae0b93131a544cc67c",
+      "warnings": 0
+    },
+    "WindowLog": {
+      "object": "5ca9b8714e4489540e1a527e4ee2b8555cfaa662edba943f5a1ffa32c77cf628",
+      "queries": [
+        [
+          "YangMills.PurityGap.Window.log_cost",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.power_le",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.late",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.log_gap",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.log_prescribed",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.75,
+      "source": "c747ceeb1dc5464baf1ba1ca136bb0f4fe3f6c20d8ca3d1669e50f29aeca35a7",
+      "warnings": 0
+    },
+    "WindowMix": {
+      "object": "95e8d77b2b866792f8c8d75913126c22f40d14defaa6afbfeeb0cfc734093695",
+      "queries": [
+        [
+          "YangMills.PurityGap.Window.log_cost_small",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.scalar",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.compare",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.64,
+      "source": "ec11036cc2c7578e370a6c3f32015fa27dc91b55a61fd489514d9462692317a7",
+      "warnings": 0
+    },
+    "WindowSU2": {
+      "object": "ce65b1ceef7ee0d33a5f8adefc6a3e969988c7c8bd6b095492f23021502ad739",
+      "queries": [
+        [
+          "YangMills.PurityGap.SU2.barrier",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.log_late",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.log_selected",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.slice_late",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.slice_selected",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.SU2.logarithmic_reduction",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 9.04,
+      "source": "5e5081e4481d160d62b641773eb864bfce611c2391bb9cfdf2038cb5e20b712b",
+      "warnings": 0
+    },
+    "WindowSlice": {
+      "object": "5770ab899f0bb78e03fbc11812a7fe9afe5968b783421e6d618cf2433c4d5d11",
+      "queries": [
+        [
+          "YangMills.PurityGap.Window.slice_lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.both_lower",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.to_log",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.slice_gap",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 4.73,
+      "source": "536eac2305e7a624d8ad75d44d02cdcf4fabe91a612c2ccb790c442cd0ffe5c3",
+      "warnings": 0
+    },
+    "WindowTransfer": {
+      "object": "de67eaf364f23259489603aeb0b88888312655fb3b49983f42b5aea2827faf08",
+      "queries": [
+        [
+          "YangMills.PurityGap.Window.start",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.absorb",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.transfer",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ],
+        [
+          "YangMills.PurityGap.Window.gaps",
+          [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        ]
+      ],
+      "seconds": 5.11,
+      "source": "bfad91fb3735ccf53e16cc3eda080f9371260840ce78b2d6e15c33e008f41cf8",
+      "warnings": 0
+    }
+  },
+  "ym_commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464"
+}

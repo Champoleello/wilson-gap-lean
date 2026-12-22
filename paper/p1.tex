@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt,headsep=11mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182936}
+\definecolor{blue}{HTML}{135965}
+\definecolor{faint}{HTML}{53636C}
+\hypersetup{linkcolor=blue,urlcolor=blue,citecolor=blue,
+ pdfauthor={Andrea Lelio Ciampolillo},pdftitle={From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence}}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{14pt}
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue}Wilson purity and spectral gaps}
+\fancyhead[R]{\footnotesize\sffamily\color{faint}A.\,L. Ciampolillo}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}Preprint, not peer reviewed \enspace / \enspace December 2026}
+\fancyfoot[R]{\sffamily\small\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\refcode}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\articletop}[3]{\thispagestyle{first}
+\noindent{\small\sffamily\bfseries\color{blue}#1}\par
+\vspace{2mm}\noindent{\fontsize{21.5}{25.5}\selectfont\bfseries\color{ink}#2\par}
+\vspace{2mm}\noindent{\large Andrea Lelio Ciampolillo}\hfill
+{\small\color{faint}22 December 2026}\par\vspace{1mm}
+\noindent{\small Undergraduate student in Physics, University of Turin, Italy\par
+\noindent Correspondence: \href{mailto:andrea.ciampolillo@edu.unito.it}{andrea.ciampolillo@edu.unito.it}\par}\vspace{3mm}
+{\color{blue}\hrule height .65pt}\vspace{3mm}
+\begingroup\small\noindent\textbf{Abstract.} #3\par\vspace{1mm}
+\noindent\textbf{Keywords:} Wilson lattice gauge theory; conditional spectral gap; Lean 4; SU(2); transfer matrix; Yang--Mills\par\endgroup\vspace{2mm}}
+\raggedbottom
+\begin{document}
+\newcommand{\Zpart}{Z_{k,p}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\smap}[1]{{\footnotesize\ttfamily\detokenize{#1}}}
+\articletop{FORMALIZED MATHEMATICS \enspace / \enspace LATTICE GAUGE THEORY}
+{From Wilson purity to phasewise spectral gaps in Lean\\[1mm]{\fontsize{12.5}{15}\selectfont An independent formalization with an improved SU(2) rate\\ and a single-torus equivalence}}
+{We give an independent Lean formalization of a conditional implication from a uniform finite-torus inequality to energy spectral projections in every phase of a specified Wilson construction. The criterion is due to Bhattacharjee et al., and other authors have already formalized reductions of this kind. In particular, da Silva Junior derives a gap and a single phase from the same defect under a weaker threshold. The qualitative conclusion is therefore not new. For the fundamental $\su$ family we add an improved explicit rate and an equivalence with a total-variation test on two opposite slices of one torus. We also give a logarithmic-time sufficient condition with endpoint $a/c$ for a defect of order $L^{-a}$ by time $c\log L$, and necessary lower bounds on the test defect for a constructed family. These two parts are close to earlier work by others. The assumed inequality already forces a gap on each finite test box, uniformly in physical units, and establishing it along the physical tuning remains open. The proofs and code were produced with generative AI under the author's direction. The code is checked by Lean, and no expert has reviewed the manuscript.}
+
+\section{What is being verified}
+Small thermal impurity on finite boxes can control the spectrum on much larger boxes. The substantive question for a conditional continuum result is whether the test is connected to the same fields, limiting process and spectral projections as the proposed construction. The formal theorem here has that connection. It takes three inputs. Two concern the chosen construction and its phase realizations. The third is a quantitative estimate on positive finite-dimensional integrals. The construction alone supplies no such estimate.
+
+\paragraph{Scope of the contribution.}
+The original conditional criterion, the threshold $1/4097$, the order of quantifiers and the rate $\log(63/32)/t_0$ are antecedents \cite{criterion,criterionfour,fourrepo}. Conditional reductions of this kind have also been formalized on the public construction. Da Silva Junior \cite{dasilva} derives a gap and a single phase from the same rectangular defect, with threshold $0.008$, on the November revision. Sessford \cite{sessford,sessfordpaper} gives an earlier formalized route from a different finite-volume inequality to uniform decay of correlations. We claim no priority for the implication from a small purity defect to a gap.
+
+Our contribution is an independent formalization on the October revision \cite{pin}, stated for given data $F$ and $L$. It includes the passage from the actual finite marked integrals to the spectral projectors in each phase. Under the same test we give an improved explicit rate for $\su$, and we prove an equivalence with a total-variation test on two opposite slices of a single torus. We have not found these two results in the works we compared, which is not a claim that they appear nowhere. We also allow the test time to grow with volume and prove lower bounds on the defect. These parts are close to earlier tests of ururk \cite{ururk} and SYLforge \cite{sylbox,syllog}. Section~\ref{s:related} compares the statements.
+
+\paragraph{Precise exclusions.}
+We do not prove a uniform upper bound for the purity defect at the running Wilson coupling. We obtain neither a numerical determination of the lightest mass nor existence of an isolated state at any stated lower bound. We compare no two inequivalent choices of continuum extraction. This work does not resolve the Yang--Mills existence and mass gap problem \cite{clay}.
+
+\section{The conditional theorem}\label{s:main}
+Let $g$ denote a gauge group in the public development and $C$ a Wilson family over its core. In the concrete application $g=\su$ is the determinant-one unitary matrix group in its two-dimensional defining representation. Write $D_k$ for the positive mesh denominator, $a_k=1/D_k$ for the spacing, $L_p$ for the physical period of the ambient symmetric torus and $M_{k,p}=D_kL_p$ for its side in lattice units. We use $k$ for the cutoff and $p$ for the volume index. The coupling $\beta_{k,p}$ is the value of the given family at that row.
+
+On $X(l,t)=(\Z/l\Z)^3\times(\Z/t\Z)$, with one link per positively oriented edge, define
+\begin{align}
+ U_{\mu\nu}(x)&=U_\mu(x)U_\nu(x+\hat\mu)U_\mu(x+\hat\nu)^{-1}U_\nu(x)^{-1},\notag\\
+ \Zpart(l,t)&=\int \exp\left[-\beta_{k,p}\sum_{x,\mu<\nu}
+ \left(1-\frac{\operatorname{Re}\tr U_{\mu\nu}(x)}{\dim_{\rm mat} g}\right)\right]\prod_e\dd h(U_e),\label{e:z}\\
+ \psi_{k,p}(P)&=2\log \Zpart(2P,P)-\log \Zpart(2P,2P).\label{e:defect}
+\end{align}
+Here $h$ is Haar probability measure and $\dim_{\rm mat}g$ is the matrix size, equal to two for $\su$. Both integrals in \eqref{e:defect} integrate over all periodic links, with a common spatial side and coupling. The test boxes need not be the ambient torus. Neither the spacing nor the coupling is retuned on replacing $P$ by $2P$ in the second time argument.
+
+\begin{defn}[Uniform test]\label{d:mc}
+Write $\mc_C(s,t_0)$ for the following assertion with one common $t_0>0$.
+\begin{equation}\label{e:mc}
+\begin{gathered}
+ \exists p_0\ \forall p\ge p_0\ \exists k_0(p)\ \forall k\ge k_0(p)\
+ \exists P\in\N,\\
+ 3\le P\le D_k t_0,\qquad \psi_{k,p}(P)\le s .
+\end{gathered}
+\end{equation}
+The cutoff threshold can depend on $p$. The period $P$ can depend on both indices. A single diagonal of successful boxes does not suffice.
+\end{defn}
+At $s=1/4097$ this is precisely \refcode{McircleAlong} for the family. The code defines the last inequality as
+$\Zpart(2P,P)^2\le \exp(s)\Zpart(2P,2P)$. Compactness, continuity and strict positivity justify taking logs. Required nonzero-period instances follow from $3\le P$.
+
+\paragraph{Construction data.}
+Fix an extraction $f$ and a table $S$ of the same family. The first input $F$ has type \refcode{YM.Spec.Final C f S}. It includes the cutoff data and ordered convergence of the specified smears. The second input $L$ has type \refcode{YM.EveryPhase.Almanac F}. It provides the compatible phase Hilbert spaces, vacua, actions, and the links to the Euclidean realization. These are substantial hypotheses. The selected spectrum, the Euclidean form and the table cannot be substituted independently. The third input is \eqref{e:mc}.
+
+For $i$ in the phase space of $F$, let $\proj_i(A)$ be the energy projection of the actor indexed by $i$. This means the joint momentum projection on $\{q:q_{\mathrm{time}}\in A\}$. Write $\Omega_i$ for its normalized vacuum.
+
+\begin{thm}[Phasewise conclusion]\label{t:main}
+Assume $F$, $L$ and $\mc_C(1/4097,t_0)$. Write $\Delta_0=\log(63/32)/t_0$. Then $\gap(F,L;\Delta_0)$ holds. Here $\gap(F,L;\Delta)$ means that $\Delta>0$ and, for every phase $i$,
+\begin{align}
+  \proj_i((0,\Delta))&=0,\qquad
+  \proj_i([0,\Delta))=|\Omega_i\rangle\langle\Omega_i|,\label{e:gap1}\\
+  \proj_i\big(\R\setminus(\{0\}\cup[\Delta,\infty))\big)&=0,\qquad
+  \proj_i([\Delta,\infty))x=x\quad(x\perp\Omega_i).\label{e:gap2}
+\end{align}
+For the concrete $\su$ family, the same statement holds with
+\begin{equation}\label{e:strong}
+ \Delta_1=\frac{\log(780000)}{(4/3)^3t_0}>\frac{8\log(63/32)}{t_0}.
+\end{equation}
+\end{thm}
+
+The two coefficients are approximately $0.677399$ and $5.723599$. The factor $8.44938$ compares two proved lower bounds using the same hypothesis and time budget. It is not a measured change in the mass. Equations \eqref{e:gap1}--\eqref{e:gap2} allow energy $\Delta$ itself. They do not assert equality of the Schwinger functions of different phases.
+
+\paragraph{What the test already contains.}
+The premise \eqref{e:mc} is itself a gap statement on finite boxes. Let $r_j$, $j\ge1$, be the ratios of the excited eigenvalues to the top eigenvalue of the physical transfer on the spatial torus of side $2P$. If $\psi_{k,p}(P)\le1/4097$ and $P\le D_kt_0$, then $r_j^P\le1/8191$, and hence
+\[
+ -D_k\log r_j\ \ge\ \frac{\log 8191}{t_0}\ >\ \frac{9}{t_0}\qquad\text{whenever } r_j>0 .
+\]
+This is \refcode{FiniteSeed.witnessBox}. The test therefore demands a gap in physical units on a box of bounded physical size, uniformly over all large volumes and, for each of them, over all sufficiently fine cutoffs. Theorem~\ref{t:main} carries this information to the larger ambient tori and to the phases. It does not produce a gap from an input without one. The uniformity along the physical tuning is what remains open.
+
+\paragraph{Instantiation and examples.}
+The public theorem \refcode{YangMills.constructed}, applied to \refcode{YangMills.su2} and its simplicity theorem with positive blocking penalty one, gives a family admitting the needed refinements. This parameter is distinct from $\beta_{k,p}$. Our \refcode{SU2.context_exists} and \refcode{SU2.example_at_full_order} exhibit compatible $F,L$, an inhabited phase space, a normalized vacuum and sides divisible by four. The construction is noncomputable. Separately, \refcode{SU2.finite_positive} proves the test on the two tori $8^3\times4$ and $8^3\times8$ for $\beta=2^{-28}$. These finite tori do not witness the quantified premise for the constructed family.
+
+\section{The proof on the imported construction}\label{s:bridge}
+We give the mathematical route and the names of the main formal steps. All code names below are in the accompanying sources. The foundational construction and its external analytic infrastructure are imported at a fixed revision. The proofs in this section connect its interfaces.
+
+\subsection{The finite thermal estimate}
+For the positive physical transfer on a fixed spatial torus write the ordered eigenvalues, with multiplicity, as $\lambda_0\ge\lambda_1\ge\cdots\ge0$, with $\lambda_0>0$. Put $r_j=\lambda_j/\lambda_0$, and suppress $k,p$. For integer $t\ge2$ write
+\[
+ X_l(t)=\log\frac{Z(l,t)}{\lambda_0(l)^t},\qquad
+ y_l(t)=e^{X_l(t)}-1=\sum_{j\ge1}r_j^t .
+\]
+The label $l$ can be a triple of spatial sides. The equality uses the Wilson kernel, integration over temporal links and compression to the full gauge-invariant sector \cite{luscher}. The Lean proof also treats anisotropic lengths needed when one direction is exchanged with another. The index zero is counted once, with any further equal eigenvalues retained in the sum.
+
+On the test torus $e^{-\psi(P)}$ is the sum of squares of the Gibbs weights $w_j=r_j^P/(1+y_{2P}(P))$. It is at most $w_0$, and at most $w_0^2+(1-w_0)^2$. When $\psi(P)\le1/4097$, the first bound gives $w_0>1/2$. Inverting the second on that branch gives $y_{2P}(P)\le1/8191$. The formal comparison can be checked using $(1-s/16)^{16}\le e^{-s}$ at $s=1/4097$. In particular, on this box every excited ratio satisfies $r_j^P\le1/8191$. Uniform control on the larger ambient boxes requires a further argument.
+
+The finite target at a row with $M=D_k L_p$ is
+\begin{equation}\label{e:thermal}
+ z-1\le 4096^{-1}e^{-\Delta L_p},
+ \qquad z=\frac{\Zpart(M,M)}{\lambda_0(M)^M}.
+\end{equation}
+With $\Delta=\Delta_0$ this is supplied by \refcode{physicalThermal} and \refcode{NativeMcircleBudget.rowBudget} when $2P\le M$, eventually ensured by $L_p\to\infty$. Section~\ref{s:rates} gives a second derivation with improved rates. The normalization is by the actual top eigenvalue of the same physical transfer used to insert observables.
+
+\subsection{A marked estimate inside one row}
+Write $R$ for the normalized transfer, $o$ for its top basis vector, and $X$ for a normalized insertion of width $w$. The cyclic integral, its reflected Gram form and the unmarked partition function are realized with this one transfer. In particular, let $m$ denote the normalized mean, $G$ the real reflected Gram value and $c=\inner{o}{Xo}$. More explicitly, $m=\tr(XR^{M-w})/z$ and $G=\operatorname{Re}\tr(X^*X R^{M-2w})/z$. The finite estimate is
+\begin{equation}\label{e:hs}
+  G-|m|^2\ge0,\qquad
+  |m-c|^2\le (z-1)(G-|m|^2).
+\end{equation}
+To see the coefficient, pair $R^{M/2}/\sqrt z$ with $XR^{M/2-w}/\sqrt z$ in Hilbert--Schmidt space. The same computation can be made entrywise using the eigenbasis and integer powers. The first vector has norm one, and their coefficients along the vacuum matrix unit are $1/\sqrt z$ and $c/\sqrt z$. Subtract the projection of the second vector on the first. Its squared norm is $G-|m|^2$. The squared norm of the component of the vacuum matrix unit orthogonal to the first vector is $1-1/z$. Cauchy--Schwarz gives \eqref{e:hs}. The proof \refcode{nativeClusterProjection} handles the finite widths, powers, and convergent sums under the fit condition $2w+2\le M$. In particular, $G$ is computed from the reflected marked operator. No cutoff-independent bound on the norm of the bare insertion is required.
+
+
+\subsection{Three time translates and the ordered limit}
+Fix a smooth test supported on strictly ordered, separated positive times. Take physical delay $d=2$, let $q=e^{-2\Delta}$ and write $s=2D_k$. The time-translated products enter a single padded insertion $Y_n$ with weights $(q,-(1+q),1)$. If $B$ denotes the normalized operator of the underlying test, the associated operator is
+\begin{equation}\label{e:padded}
+ Y_n=\sum_{j=0}^2 \alpha_j B^* R^{(n+j)s} B R^{(2-j)s},
+ \qquad (\alpha_0,\alpha_1,\alpha_2)=(q,-(1+q),1).
+\end{equation}
+The common padding makes all three terms have the same width. For each fixed $n$, strict support bounds and sufficiently large ambient size leave the required unmarked segment. The finite construction \refcode{late_principal_intake} supplies the geometry on the specified mesh. The theorem \refcode{sparseRow_of_cover} then provides the normalized identity and both cyclic readings. This construction is essential. The formal theorem with the explicit marked estimate as an input is only an intermediate result.
+
+By \eqref{e:thermal}, for $j\ge1$ one has $r_j^{D_k L_p}\le e^{-\Delta L_p}/4096$ and hence $r_j^{2D_k}\le q$. The vacuum has eigenvalue one. In the vacuum diagonal of \eqref{e:padded}, each component of $Bo$ is weighted by
+\[
+ u^n(1-u)(q-u),\qquad u=r_j^{2D_k}.
+\]
+It follows that the vacuum value of $Y_n$ is real and nonnegative. Apply \eqref{e:hs} to the complete $Y_n$, with its own mean and reflected Gram reading. This gives
+\[
+ \operatorname{Re}m\ge
+ -\frac{e^{-\Delta L_p/2}}{64}\sqrt{G-|m|^2}.
+\]
+The mean and Gram readings have the ordered limits supplied by $F$. The expression on the right tends to zero, taking the cutoff limit on suitable volume rows before the infinite-volume limit. A different cutoff threshold can be used for each fixed test and $n$. The formal proof does not interchange $n$ and the regulator limits.
+
+For the unselected Euclidean Hilbert space, the heat-semigroup identity identifies the real part of the limiting mean with
+\begin{equation}\label{e:stencil}
+ q m_n-(1+q)m_{n+1}+m_{n+2}
+ =\int_{[0,1]}u^n(1-u)(q-u)\dd\nu(u),
+ \qquad m_n=\int u^n\dd\nu(u),
+\end{equation}
+where $\nu$ is the diagonal spectral measure of the smeared vector pushed forward by $u=e^{-2E}$. The energy is nonnegative. In the formal definition a maximum with zero makes the change of variables defined everywhere on momentum space.
+
+\begin{lem}\label{l:stencil}
+For a finite positive measure $\nu$ on $[0,1]$ and $0<q<1$, nonnegativity in \eqref{e:stencil} for arbitrarily large $n$ implies $\nu((q,1))=0$.
+\end{lem}
+\begin{proof}
+Positive mass in $(q,1)$ would give a compact subinterval $[r,s]\subset(q,1)$ with mass $b>0$. Its contribution is at most $-b(1-s)(r-q)r^n$. The positive contribution from $[0,q]$ is bounded above by $\nu([0,1])q^n$, and the remaining contribution is nonpositive. This is negative for all sufficiently large $n$.
+\end{proof}
+The converse is immediate. The exact equality with the heat readings is verified in \refcode{ComposedMean} and \refcode{OSBandFromSigns}. The two vanishing factors in the polynomial allow both the vacuum and the threshold. Ordered point configurations generate a dense subspace. The proof in \refcode{OrderedOS} splits time ties before sorting and uses continuity of the unsorted configurations. Local approximation by smooth tests and the projection norm bound extend the zero-band identity to the unselected Euclidean space.
+
+\subsection{From the mixture to every phase}
+A vanishing diagonal for the phase mixture alone would generally give an almost-everywhere conclusion. Here the diagonal moments of each generating vector vary continuously on the compact phase space, and their barycentres are the moments in the unselected space. This uses the decomposition supplied by the imported construction. Polynomial approximation on $[0,1]$ extends the identity and continuity to continuous functions. Apply it to nonnegative continuous functions supported inside $(q,1)$. Their phase averages vanish. Full support and continuity force each of these readings to vanish in every phase. Positive cutoffs exhausting the interval then give zero band for each generating vector. Density gives the phasewise Euclidean assertion.
+
+The isometries of $L$ intertwine the corresponding Borel projections. Injectivity transports the zero operator to each actor. Finally positive energy, the normalized vacuum and the zero-energy property supplied by the phase data yield the rank-one projector in \eqref{e:gap1}. Additivity of orthogonal projections gives \eqref{e:gap2}. In particular the proof uses the vacuum data in the construction. It does not derive all the Wightman axioms from a finite partition-function estimate.
+
+This proves the first assertion of Theorem~\ref{t:main}. The terminal Lean names, in namespace \refcode{YangMills.PurityGap.Packet5.ConditionalEndpoint}, are
+\begin{center}\small
+\refcode{everyActorOpenBand_of_mcircleAlong}\quad and\quad
+\refcode{everyActorEndpoint_of_mcircleAlong}.
+\end{center}
+The concrete group is covered by \refcode{SU2.everyPhase}. The lemma
+\refcode{Rows.gap_of_trace} uses \eqref{e:thermal} along an ordered limiting process with the same table. This is the common conclusion used below.
+
+\section{Quantitative bounds from the rectangular test}\label{s:rates}
+We give the estimates connecting \eqref{e:defect} to \eqref{e:thermal}. The use of directional transfers, growth of the test box and interpolation has precedents in the purity literature \cite{haldane,grover,criterion,recursion,fourrepo}. Fractional growth also appears in \cite{fractional}. Here the comparison uses explicit certificates for the directional defect and follows them to the imported continuum projections.
+
+\subsection{Dyadic enlargement and the final side}
+Fix the coupling and all but one of the spatial sides. Denote the logarithm of the partition function, as a function of the distinguished side $A$ and time $T$, by $f(A,T)$. Write
+\[
+ f(A,T)=A b_T+U_T(A)=T b_A+U_A(T).
+\]
+Here $b_T$ is the log of the top eigenvalue when propagation is in the $A$ direction, and $U_T(A)$ is the corresponding normalized log trace. The equality exchanges axes. All $U$ are nonnegative, nonincreasing functions of their last argument. Applying this identity to $(2T,T)$, $(4T,T)$ and $(4T,2T)$ gives
+\begin{align*}
+ 2U_{4T}(T)-U_{4T}(2T)
+ &=4U_{2T}(T)-4U_T(2T)+2U_T(4T)-U_{2T}(4T)\\
+ &\le4U_{2T}(T).
+\end{align*}
+The linear top-eigenvalue terms have canceled. With $c=201/100$ and $0\le y\le10^{-3}$, rational polynomial comparison gives
+\[
+ (1+c^2y^2)(1+y)^4\le(1+cy)^2 .
+\]
+Thus if the incoming excited trace is at most $y$, the outgoing one is at most $cy$ by the large-ground-weight branch of the purity inequality. Starting with $y\le1/8191$, each of the three spatial steps is within range. Doubling the time then squares the upper bound since $\sum r_j^{2T}\le(\sum r_j^T)^2$ over excited indices. In the notation $y_j=y_{2^{j+1}P}(2^jP)$ this gives
+\begin{equation}\label{e:dyadic}
+ y_{j+1}\le66y_j^2,\qquad
+ 66y_j\le(66y_0)^{2^j}.
+\end{equation}
+
+To reach a side $M$ between dyadic sizes, take $D=2^jP$ with $2D\le M<4D$. The directional interpolation inequality in \refcode{aCube_X_le_64} gives $X_M(D)\le64 X_{2D}(D)$, by the three factors bounded by $M/(2D-D)$. Thus $y_M(D)\le66 y_j$ in this range of $y_j$, using $e^x\le1/(1-x)$ for $0\le x<1$.
+
+Suppose $K>1$, $y_0\le y\le1/8191$, and for all integers $a\ge B$,
+\begin{equation}\label{e:absorb}
+ (66y)^a\le K^{-a}/64 .
+\end{equation}
+If $M\ge4(B+1)P$, then $2^j\ge B$, so $y_M(D)\le b^D/64$ for $b=K^{-1/P}$. Each excited ratio on side $M$ is at most $b$. Squaring at time $2D$ and extending to $M$ gives $y_M(M)\le b^M/4096$. With $P\le D_k T$ this is \eqref{e:thermal} at $\Delta=\log K/T$. In particular $66\cdot124<8191$ makes $K=124$ admissible for sufficiently large $B$. The required side bound holds eventually since $M=D_k L_p$ and $T$ is fixed. This is also a proof with a stronger rate than the first part of Theorem~\ref{t:main}.
+
+\subsection{Fractional growth with integer periods for $\su$}
+To improve the numerical rate further, let $Q=\lfloor4P/3\rfloor$. If $y_{2P}(P)\le u<1$, the monotonicity of power norms gives $y_{2P}(Q)\le u^{Q/P}$. A rational $v>0$ with $u^4<v^3$ therefore bounds the latter for sufficiently large $P$. The margin absorbs the rounding error. We explain below why the periods in successful tests eventually exceed each fixed integer.
+
+Now change one spatial length from $A=2P$ to $2Q$. Set $x=U_A(Q)$, $y'=U_{2Q}(Q)$, $z'=U_{2Q}(A)$. Applying the exchange formula to the three pairs of lengths yields
+\[
+ A y'-Qz'=2Qx-\big(2Q U_Q(A)-A U_Q(2Q)\big)-Q U_A(2Q).
+\]
+Since $3Q/2\le A\le2Q$,
+\[
+ 3y'-2z'\le4x,\qquad (e^{z'}-1)^2\le(e^{y'}-1)^3.
+\]
+The second inequality again follows from the power sums. If $e^x-1\le v\le1/6$, then $y'\le4x$ and $e^{y'}\le(7/6)^4<2$. Put $h=\sqrt{e^{y'}-1}$. On $[0,1]$ the function $(1+h^2)^3/(1+h^3)^2$ is strictly increasing. The preceding bounds therefore give the certified update
+\begin{equation}\label{e:accept}
+ (1+v)^4(1+r^3)^2\le(1+r^2)^3,\quad 0<r\le1
+ \quad\Longrightarrow\quad e^{y'}-1\le r^2 .
+\end{equation}
+Repeat \eqref{e:accept} on three axes, feeding the output bound $r^2$ into the next input. This completes one fractional step. The new physical time budget is at most $4/3$ times the previous one.
+
+For $s=1/4097$ take $u=122057/10^9$ initially. Indeed $1+u^2\le (1-s/16)^{16}(1+u)^2$. In each row of Table~\ref{t:rat} first use the time bound $v$, then the three successive values of $r$. The input $u$ for the next row is the square of the last $r$.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+Step & $10^9 v$ & $10^9 r_1$ & $10^9 r_2$ & $10^9 r_3$\\
+\midrule
+1 &6055&2844061&3287646&3801070\\
+2 &352&685236&791452&914169\\
+3 &8&103284&119267&137724\\
+\bottomrule
+\end{tabular}
+\caption{An exact integer certificate for the stronger rate. Each column has a common scale of $10^9$ except the step number.}\label{t:rat}
+\end{table}
+
+The final square is at most $1/52000000$. As $66\cdot780000<52000000$, the dyadic argument applies with $K=780000$ and $T=(4/3)^3t_0$. This gives \eqref{e:strong}. The mechanism of fractional growth is not new \cite{fractional}. What we add is the explicit constant and its certificate. The strict gain by a factor exceeding eight is a separate Lean inequality, \refcode{SU2.gain}. The same procedure, starting at $1/18$ and taking thirteen steps, gives a final bound $1/24000$ and $K=360$. In particular
+\begin{equation}\label{e:18}
+ \mc_C(1/18,T)\quad\Longrightarrow\quad
+ \gap\left(F,L;\frac{\log360}{(4/3)^{13}T}\right),
+\end{equation}
+where the last argument is the gap lower bound. The draft \cite{sylbox} states a weaker sufficient threshold, $0.058$ at side at least $256$, which has since been formalized in \cite{dasilva}. We use $1/18\approx0.0556$ for the explicit rate in \eqref{e:18}. The complete rational inequalities are in \refcode{FractionCertificates.lean} and can be regenerated by \refcode{fractional.py}.
+
+
+\subsection{Why the integer rounding is justified}
+For each fixed $P\ge2$ in the fundamental $\su$ theory, the proof gives
+\begin{equation}\label{e:center}
+ \liminf_{\beta\to\infty}\psi_\beta(P)\ \ge\ \log 2 .
+\end{equation}
+We use only this qualitative obstruction. The public development \cite{fourrepo} reports stronger fixed-box asymptotics. Our reason for including \eqref{e:center} is that the proof and its connection to the integer rounding use only the formalized ingredients.
+
+Here is the obstruction. Consider the identity and the three central sign flips of a spatial slice along separate coordinate cuts. Given two slices, they cannot all take the first into the gauge orbit of the second. Otherwise the three based holonomies $a_1,a_2,a_3$ would admit three conjugations changing one sign at a time. The sum of those conjugation operators with coefficients $1,2,4$ would have eigenvectors $1,a_1,a_2,a_3,a_1a_2$ with five distinct eigenvalues $7,5,3,-1,1$ on a four-dimensional complex matrix space.
+
+Zero Wilson cost along a temporal path implies gauge equivalence of its end slices. Compactness at fixed lengths gives a strictly positive uniform cost for at least one of the four choices, depending on the pair of endpoints. In the convolution kernel of length $2t$, that choice is bounded by $e^{-\beta\delta}$ for some $\delta>0$ depending on the fixed lengths. Squaring, using Haar invariance of the four flips and bounding each remaining square by the product of the two diagonal kernels by Cauchy--Schwarz gives
+\[
+ 4 Z(l,4t)\le 3 Z(l,2t)^2+e^{-2\beta\delta}.
+\]
+The partition function on a fixed box has a lower bound $c_\epsilon e^{-\beta\epsilon}$ for each $\epsilon>0$, from a neighbourhood of the identity configuration. The normalized last term therefore vanishes. If $X_l(t)$ were bounded strictly below $\log 2$ along a sequence of diverging couplings, the excited trace $y_l(t)$ would be bounded by a fixed number below one. Finitely many time doublings would then give purity arbitrarily close to one at a fixed larger time, contradicting this inequality at that time. Since $\psi(P)\ge X_{2P}(P)$, this proves \eqref{e:center}.
+
+The schedule of a family satisfying \refcode{C.Makes} sends $\beta_{k,p}$ to infinity uniformly in $p$ as $k$ increases, as proved in \refcode{ScheduleBudget}. The data $F$ supply this property in the application. For any finite set of periods apply \eqref{e:center} to each, then take the largest cutoff. Hence witnesses at either threshold $1/4097$ or $1/18$ escape every fixed set of periods. The finitely many strict margins required for the fractional steps hold eventually. This completes the proof of Theorem~\ref{t:main}.
+
+\section{An equivalent criterion on a single torus}\label{s:mix}
+The next theorem replaces a comparison of two partition functions by an independence test. It concerns a whole spatial slice and does not reduce the problem to a pair of local plaquettes.
+
+Tests on two opposite slices were published earlier. The comparison between purity and Hellinger affinity in \eqref{e:mix}, in the form $I^4\le p_*\le I$, is proved in \cite{ururk}, where the test uses four boxes. The draft \cite{sylbox} gives a sufficient mutual-information criterion on a single torus. We use total variation, and prove an equivalence at the level of existence of a common physical time.
+
+Fix an integer $H\ge 1$. On the spatial torus of side $4H$, let $\nu$ be the product Haar measure on spatial links. Let $K$ be the real symmetric one-step Wilson kernel, obtained by integrating the temporal links and assigning half the spatial cost to each endpoint. Use kernel powers with respect to $\nu$ and set
+\[
+ B(x,y)=\frac{K^H(x,y)}{\sqrt{Z(4H,2H)}},\qquad
+ u(x)^2=\int B(x,y)^2\dd\nu(y),\qquad u\ge0 .
+\]
+Then $\int B^2\dd(\nu\otimes\nu)=1$ and $\|u\|_2=1$. The density of the two opposite slices in the transfer cycle of length $2H$ is $J(x,y)=B(x,y)^2$. Indeed cutting the cycle at $0,H$ produces the two factors $K^H(x,y)$ and $K^H(y,x)$. The theorem \refcode{Mixing.evaluate} checks this identity with a continuous two-slice insertion. In path-integral terms, integrating the temporal links gives this cycle by Fubini, since the mark only depends on the two spatial slices. In Lean the marked identity is stated at the kernel-cycle level.
+
+Write $\pi=u^2\nu$ and define the distance
+\[
+ d(H)=\tfrac12\int |B(x,y)^2-u(x)^2u(y)^2|\,\dd\nu(x)\dd\nu(y).
+\]
+The implicit coupling is always the coupling of the row in question. Thus $d$ is the total variation distance of the joint law from $\pi\otimes\pi$.
+
+\begin{prop}\label{p:mix}
+Set $I=\inner{u}{Bu}$, $r=\|Bu\|_2^2$, $e=1-r$ and $p_*=\|B^2\|_{\rm HS}^2$, where $B^2$ in this last expression is operator composition. Then
+\begin{equation}\label{e:mix}
+ p_*=e^{-\psi(2H)},\quad
+ I^2\le r,\quad r^2\le p_*\le r\le I,\quad
+ 1-I\le d(H),\quad d(H)^2\le 1-I^2.
+\end{equation}
+Consequently
+\begin{equation}\label{e:cutmix}
+ \psi(2H)\le 1/12000\quad\Longrightarrow\quad
+ d(H)\le1/73\quad\Longrightarrow\quad \psi(2H)\le1/18.
+\end{equation}
+\end{prop}
+\begin{proof}
+The trace of four half-periods divided by the square of the trace of two gives the first identity. Cauchy--Schwarz gives $I^2\le r$ and $r^2\le\|B^2\|_{\rm HS}^2$, using $r=\inner{u}{B^2u}$. It also gives $0\le Bu(x)\le u(x)$ and $0\le B^2(x,y)\le u(x)u(y)$. Multiplying the latter inequality by $B^2(x,y)$ and integrating gives $p_*\le r$. The former gives $r\le I$. The last two inequalities of \eqref{e:mix} follow by comparing the two positive square roots $B$ and $u\otimes u$ of the densities. Their inner product is $I$. Use $|a-b|^2\le|a^2-b^2|$ and apply Cauchy--Schwarz to $|a-b|(a+b)$.
+
+Now $d(H)^2\le1-e^{-2\psi(2H)}\le2\psi(2H)$ and $p_*\ge(1-d(H))^4$. Thus $d(H)\le1/73$ gives $\psi(2H)\le4\log(73/72)\le1/18$ and the other direction in \eqref{e:cutmix} follows from $2/12000<1/73^2$.
+\end{proof}
+
+\begin{thm}\label{t:equiv}
+For the concrete $\su$ family satisfying \refcode{C.Makes}, the following are equivalent.
+\begin{enumerate}
+\item There is $t_0>0$ with $\mc_C(1/4097,t_0)$.
+\item There is an integer $n\ge3$ such that $\psi_{k,p}(nD_k)\le1/18$ eventually in $p$ and then eventually in $k$.
+\item There is an integer $m\ge2$ such that $d_{k,p}(mD_k)\le1/73$ eventually in $p$ and then eventually in $k$.
+\end{enumerate}
+The integers precede both limits. With $F,L$ given, the third condition yields \eqref{e:18} at $T=2m$.
+\end{thm}
+\begin{proof}
+A successful period $P$ at the original threshold gives, for every integer $j\ge1$ and $Q\ge2jP$ at the same coupling,
+\[
+ \psi(Q)\le2(1/124)^{j+1}.
+\]
+Indeed choose a dyadic period $D=2^b P$ with $2D\le2Q<4D$. Then $2^b\ge j+1$. Enlarge from spatial side $2D$ to $2Q$ using the interpolation bound in Section~\ref{s:rates}, then increase time from $D$ to $Q$. Apply \eqref{e:dyadic} and $\psi(Q)\le 2 X_{2Q}(Q)$. This is \refcode{Saturation.whole_tail}. Choose $j$ so that the right side is at most $1/12000$, then choose a fixed integer $m\ge2$ with $m\ge jt_0$. With $Q=2mD_k$ this gives condition 3 by \eqref{e:cutmix}. Condition 3 implies condition 2 with $n=2m$. From condition 2 the thirteen-step calculation gives a test at $1/4097$ with budget $(4/3)^{13}n$ by \refcode{Fraction.uniform18}. This proves condition 1.
+\end{proof}
+The change in threshold and allowed time is essential. The theorem concerns existence of some common physical time budget. It is not a pointwise equivalence with equal thresholds at equal periods.
+
+\section{Growing time windows and a converse obstruction}\label{s:windows}
+Here the testing scale may increase with the physical period. A prescribed power of $L_p$ replaces the constant tolerance.
+
+Logarithmic-time criteria were given earlier in \cite{ururk} and \cite{syllog}, under bounds that allow the tested quantity to grow with the volume. Our test uses a different box, whose spatial side is twice the tested time, and asks for a decreasing defect. Theorem~\ref{t:lower} is close to the results \smap{finite_rate} and \smap{no_early_test} of \cite{ururk}, which also exclude arbitrarily large rates by a nonzero excitation.
+
+\begin{thm}[Logarithmic time]\label{t:log}
+Fix $A\ge0$, $a,c>0$ and the data $F,L$. Suppose eventually in $p$ and then eventually in $k$ there exists an integer $P$ with
+\begin{equation}\label{e:log}
+ 3\le P\le cD_k\log L_p,\qquad
+ \psi_{k,p}(P)\le A L_p^{-a}.
+\end{equation}
+Then $\gap(F,L;a/c)$. The same conclusion holds if at even periods $P=2H$, $H\ge2$, within the same time budget one has either
+$d_{k,p}(H)\le A L_p^{-a}/8$ or $e_{k,p}(H)\le A L_p^{-a}/4$, with $e$ as in Proposition~\ref{p:mix}.
+\end{thm}
+\begin{proof}
+For any proposed lower bound $\gamma>0$ and time $T>0$ consider a row with
+\begin{equation}\label{e:hit}
+ 8T\le L_p,\quad 3\le P\le D_k T,\quad
+ \psi_{k,p}(P)\le \eta(\gamma,T):=e^{-\gamma T}/16384 .
+\end{equation}
+Since $X_{2P}(P)\le\psi_{k,p}(P)$, the excited trace is bounded by $2\eta(\gamma,T)$. Take $K=e^{\gamma T}$ and $B=1$ in \eqref{e:absorb}. This is allowed because $66\cdot 2/16384<1/64$. The geometric requirement $M\ge8P$ follows from the budget. This gives \eqref{e:thermal} at $\Delta=\gamma$ on this row, including when $T$ depends on $p$.
+
+Fix $0<\gamma<a/c$ and choose $T=c\log L_p$. For all sufficiently large $p$ we have $8T\le L_p$ and $16384 A\le L_p^{a-\gamma c}$. Thus \eqref{e:log} supplies \eqref{e:hit}. Section~\ref{s:bridge} gives the band for this $\gamma$ on the prescribed $F,L$. The union of $(0,\gamma)$ over positive rational $\gamma<a/c$ is $(0,a/c)$. Apply countable subadditivity to each diagonal spectral measure, then the projection identity. All these estimates refer to the same $F,L$. This gives the endpoint $a/c$ with no assertion about an eigenvalue there.
+
+For $s=A L_p^{-a}\le1$, equation \eqref{e:mix} gives $p_*\ge(1-d)^4$ and $p_*\ge(1-e)^2$. Use $-\log(1-v)\le2v$ for $0\le v\le1/2$. Either slice bound therefore gives $\psi\le s$. This is \refcode{Window.compare}.
+\end{proof}
+
+\paragraph{Recurrent rows.}
+A different quantified condition is
+\begin{equation}\label{e:often}
+ \forall p_0\ \exists p\ge p_0\ \forall k_0\ \exists k\ge k_0
+ \quad\text{such that the row succeeds.}
+\end{equation}
+For an ordered limit, a sign inequality on such rows suffices if the rows meet every pair of tails of that same limiting process. A negative limiting sign would then contradict a successful row inside a neighbourhood where the thermal error is already too small. The lemma \refcode{Rows.meet} makes this intersection explicit. With \eqref{e:often} on the original indices, choose a subsequence of successful volumes first. The constructed $\su$ context admits a refinement retaining ordered convergence on the full mesh along further volumes. Arbitrarily fine successful cutoffs remain available at those volumes. The resulting theorem applies to all phases of \emph{one selected extraction}. In \refcode{SU2.log_selected} the extraction is chosen before the rational endpoint argument. A diagonal of pairs is still insufficient. The equivalence of Theorem~\ref{t:equiv} also holds with the nested recurrence quantifiers, by the same uniform comparisons.
+
+\begin{thm}[Necessary estimates]\label{t:lower}
+There exists a constructed $\su$ family $C$ and constants $b,B>0$ such that, eventually in $p$ and then eventually in $k$, the following statements hold for every $P\ge3$.
+\begin{align}
+ \psi_{k,p}(P)\le 1/18 &\quad\Longrightarrow\quad P>bD_k,\label{e:floor}\\
+ 8P/D_k\le L_p &\quad\Longrightarrow\quad
+ \psi_{k,p}(P)>\frac{e^{-B P/D_k}}{16384} .\label{e:lower}
+\end{align}
+These estimates do not assume any successful upper test. They hold for every family with the context specified by \refcode{SU2.Context}.
+\end{thm}
+\begin{proof}
+The imported nonzero short-distance coefficient for a centred trace implies that its Euclidean two-point function cannot vanish identically at positive separation. For a realization with this property write $G(s)$ for the real part of this function. Its spectral representation has positive measure and $G(s)>0$ for all $s>0$. Centering removes the vacuum term. If the phasewise gap estimate holds at $\Delta$, the trace measure is concentrated above $\Delta$ and
+\[
+ G(s+t)\le e^{-t\Delta}G(s),\qquad
+ \Delta\le\frac{\log G(s)-\log G(s+t)}{t}\quad(s,t>0).
+\]
+Thus a single such realization has a finite upper bound on all possible certified rates. The key input \refcode{SU2.sees} is available after refinement of every volume subsequence, with the full mesh for the ordered table.
+
+If \eqref{e:floor} fails for every $b>0$, choose strictly increasing volumes $p_n$ for which arbitrarily fine cutoffs have a successful period with $P/D_k\le1/n$. Refine this volume subsequence once to a realization as above. For each fixed $j$, the rows from $n\ge j$ supply the test at time $1/j$ in the sense required for the same ordered table. Equation \eqref{e:18} would give unbounded rates on that one realization. This contradicts the finite upper bound.
+
+If no $B$ as in \eqref{e:lower} existed, the same selection with $\gamma=n$ in \eqref{e:hit} and $T=P/D_k$ would give every fixed positive integer rate on a single visible realization, again impossible. Formally, \refcode{Window.lower} rules out \eqref{e:hit} for every $0<T\le L_p/8$ with one common $B$, and \refcode{Window.at_period} takes $T=P/D_k$. The arguments are independent of any existence assumption for a successful sequence.
+\end{proof}
+In Lean the two statements are separate theorems, \refcode{SU2.floor18} and \refcode{SU2.barrier}. Neither constant in Theorem~\ref{t:lower} is evaluated. In particular \eqref{e:floor} is a necessary lower bound on witness times. The sufficient condition in Definition~\ref{d:mc} requires a finite upper bound on those times.
+
+\paragraph{A corollary for opposite slices.}
+The same $B$ gives simultaneous lower bounds on both of the statistics in Theorem~\ref{t:log}. On the rows of \eqref{e:lower} take $P=2H$, $H\ge2$ and $16H/D_k\le L_p$. With $\eta=\exp(-2BH/D_k)/16384$, necessarily
+\[
+ d_{k,p}(H)>\eta/8,\qquad e_{k,p}(H)>\eta/4.
+\]
+Otherwise the comparison in the proof of Theorem~\ref{t:log} would give $\psi_{k,p}(2H)\le\eta$. In particular, at each fixed integer $m\ge2$ and $H=mD_k$, the total loss $e$ cannot tend to zero in the ordered limit. Any proposed upper estimate for this loss must accommodate that fact.
+
+\section{A finite integration certificate}
+For completeness we give a second way to state the smallness problem. It describes what one would have to bound when using action means instead of partition functions. Write $U(b)$ and $V(b)$ for the mean of the action without its factor $b$ at coupling $b$, on the short and long tori in \eqref{e:defect} respectively. Both means are decreasing in the weak sense, since their derivatives are minus a variance. Equivalently one can use the two supporting slopes of the log partition function. For $\beta\ge0$, $n\ge1$, set
+\[
+ h=\beta/n,\qquad S_n=\sum_{i=0}^{n-1}\big(V(ih)-2U(ih)\big).
+\]
+\begin{prop}\label{p:grid}
+At the given period and coupling,
+\[
+ h\big(S_n-V(0)+V(\beta)\big)\le\psi_\beta(P)
+ \le h\big(S_n+2U(0)-2U(\beta)\big).
+\]
+The width is at most $384\beta P^4/n$. Consequently $\psi_\beta(P)<s$ holds if and only if some finite upper bound in this display is strictly below $s$.
+\end{prop}
+\begin{proof}
+Both log partition functions vanish at zero and their derivatives are the negatives of the corresponding means. Bound the increments on each interval by the two endpoint values separately for each torus. The differences telescope, giving the display. Each plaquette contributes between zero and two to the action, with six plaquettes per site. The two means are thus bounded by $96P^4$ and $192P^4$. This gives the width and hence the strict version by taking $n$ sufficiently large.
+\end{proof}
+For $n=\lfloor19200\beta P^4\rfloor+1$ the width is below $1/50$. An original witness therefore has a grid certificate below $1/44$. Conversely such a certificate gives the $1/44$ test, which the code converts to the original threshold by enlarging the time budget. This is the existence equivalence \refcode{Gibbs.exists_cap_iff}. The means in this assertion are exact integrals. The width only controls the discretization in coupling. It includes no statistical confidence allowance for estimating any of the means.
+
+\section{Relation to earlier work and scope of verification}\label{s:related}
+
+\paragraph{The mathematical antecedent.}
+Bhattacharjee et al.\ give the continuum criterion from a single-cube datum. It is Theorem 17 of version 2 \cite{criterion} and Theorem 14 of version 4 \cite{criterionfour}, with the same nested quantifiers and the same rate $\log(63/32)/t_0$. Version 4 was the latest version posted on Preprints.org when we checked on 22 December 2026. The authors' repository announces a version 5, dated 21 December 2026. According to its README, Section 13.3 of that version treats constructions on symmetric tori and names the OpenAI development as an example. With the one-cube datum along the tuning as an input, Theorem 13.15 and Corollary 13.17 are reported to give a unique vacuum and the gap in every phase, and to identify the phases with the unselected limit when they are Wightman theories \cite{fourrepo}. We have not been able to read the text of version 5, and this description relies on the README alone. As described there, it is the closest antecedent on paper of Theorem~\ref{t:main}, and its identification of the phases goes beyond what we prove. The earlier text already discusses symmetric tori and divergent normalization of insertions. The authors distinguish this result from the finite statements in their Lean development. For example, \refcode{OneCube.lean} checks finite implications, and the scope statement explicitly excludes the continuum limit. We claim no priority for the original conditional implication or for the idea of growing a purity test. Our statement in Theorem~\ref{t:main} concerns energy projections. Equality of all phase theories is a separate assertion.
+
+\paragraph{Earlier and concurrent reductions.}
+The repository of da Silva Junior \cite{dasilva} contains the closest formal result we know. It was built on the November revision of the construction, and its bridge is dated 16 December 2026. The input is the defect \eqref{e:defect} in the four axis directions, at most $0.008$ at bounded physical size, for infinitely many volumes and then all sufficiently fine cutoffs. The theorem \smap{bridge_seedData} gives an energy gap and a mass gap in the selected phase, with rate $-\log(0.624)/\ell\approx0.472/\ell$, where $\ell$ bounds the physical test size. The theorem \smap{subsingleton_of_seedData}, dated 20 December, shows that there is a single phase along the admissible volumes. Its author lists the independent reading of the latter proof as pending. By the axis symmetry of the Wilson integral, our hypothesis at $1/4097$ is stronger than this input, so at a qualitative level the conclusion of Theorem~\ref{t:main} is not new. The two developments use different revisions of the construction and obtain different rates. We have not proved a formal translation between them.
+
+The repository of ururk \cite{ururk} proves in Lean a gap in every phase from decay of one stress correlation, and gives sufficient tests on partition functions, including two boxes at logarithmic time. The AI-assisted drafts of SYLforge \cite{sylbox,syllog} give the information and logarithmic-time tests mentioned above. These comparisons rest on reading statements, definitions and documents at the cited revisions. We have not rebuilt the projects or checked their proofs.
+
+\paragraph{Sessford's route.}
+Sessford's development \cite{sessford}, with its paper dedicated to the OpenAI construction \cite{sessfordpaper}, is an earlier formal antecedent. It already gives a formalized route from one finite-volume inequality on the same Wilson construction. Its seed bounds the doubling defect of cubic tori by $16\log Z(n)-\log Z(2n)\le1/1000$ at an even side $n$ with $na\le\ell$, in the normalization of that project. From the seed, Theorem C of the paper gives a transfer gap of at least $\log2/\ell$ in physical units on the larger tori of the family, uniformly in the spacing and the volume. The Lean theorem \smap{uniformDecayFrom_of_seed'''} then gives uniform decay of the smeared connected lattice correlations at rate $\log2/\ell$, with the seed required eventually in the volume and then in the cutoff. It has further named hypotheses, namely a reflection of tokens and tests, a bound on reflected moments, and vanishing thermal remainders. The later steps take inputs on the phase components, and in \refcode{OpenAISemigroup} the spectral implication assumes Euclidean clustering. The definitions of the construction are restated in Lean 4.31.0, since the original development uses another version.
+
+The difference from this route lies in the hypotheses and in the endpoint. We import the types of the pinned construction, derive the marked estimate and the control of the thermal error within the proof, and conclude for the energy projections in every phase. Beyond $F,L$ the sole test in the original endpoint is Definition~\ref{d:mc}. The two finite-volume tests are different inequalities, and we do not prove that either implies the other. This comparison rests on reading the cited revisions, which we have not rebuilt. It does not assert formal equivalence between the projects' foundational assumptions.
+
+\paragraph{Comparison of constants.}
+The ratio $\Delta_1/\Delta_0$ in \eqref{e:strong} is approximately $8.44938$, with the same $t_0$ and the same directional datum. The input of \eqref{e:18} is more permissive, at the cost of a larger time factor. Total-purity tests comparing boxes doubled along all four axes \cite{recursion} have a different normalization. The numbers in this paper cannot be ranked against such thresholds by comparing denominators alone. The comparison with fractional growth \cite{fractional} concerns the mechanics of the iteration. We make no optimality claim.
+
+\paragraph{Implementation.}
+The accompanying source distribution is organized around a 167-module dependency closure for the original criterion, plus 70 modules for the concrete specialization and extensions. The following file names are relative to the \refcode{lean} directory. The namespace for the short theorem names is \refcode{YangMills.PurityGap}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Result or role\\
+\midrule
+\smap{ConditionalActorEndpoint.lean} & Original endpoint, \eqref{e:gap1}--\eqref{e:gap2}\\
+\smap{SU2Endpoint.lean} & Concrete group and construction context\\
+\smap{GibbsSU2.lean} & Finite positive test and integration bounds\\
+\smap{FractionSU2.lean} & \smap{SU2.faster}, \smap{SU2.gain}, \smap{SU2.floor18}\\
+\smap{MixingOpposite.lean} & \smap{Mixing.evaluate} on the transfer cycle\\
+\smap{MixingSU2.lean} & \smap{SU2.mixing_iff}, \smap{SU2.selected_mixing}\\
+\smap{WindowSU2.lean} & \smap{SU2.log_late}, \smap{SU2.log_selected}, \smap{SU2.barrier}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reproduction.}
+The distribution pins Lean 4.32.0, the construction at revision \refcode{3456e5e} and its Lake dependencies. The command \refcode{python3 replay.py full} recompiles the local modules. Run \refcode{python3 replay.py kernel} afterwards to check the selected proof dependencies in a fresh environment over the compiled libraries. Then \refcode{python3 replay.py quick} recompiles a specified subset for comparison. The guide explains the offline source option and the trusted boundary.
+
+The author's recorded local run compiled all 237 modules, with 771 axiom queries and 119 warnings. Every reported axiom was in the set \{\refcode{propext}, \refcode{Classical.choice}, \refcode{Quot.sound}\}. A second pass replayed 2,227 local declarations reachable from 112 selected theorems, checking the types at 4,099 external dependencies. All 72 modules in the short recompilation reproduced the corresponding objects and axiom-query outputs. These checks cover Lean terms and their precise types. They do not certify every informal interpretation, the novelty of a result, or the physical test itself.
+
+\paragraph{Provenance.}
+The distribution separates the earlier 167-module closure from the later contributions. The supplied verification records are computational checks. The code is available at \url{https://github.com/Champoleello/wilson-gap-lean}.
+
+\section*{Use of generative AI and author contribution}
+The author is an undergraduate student in physics and not a specialist in this field. The author managed the work of generative AI systems, Astra 6.3 and Claude Opus 5.6, directing them where possible. The proofs, the Lean code and the text of this manuscript were produced with AI. OpenAI Codex assisted with the extensions, replay tooling, literature comparison and writing. Claude Opus 5.6 was also used to check the statements and documents and to prepare this revision.
+
+The author checked the output in three ways: by comparing the AI systems with one another, by rerunning Lean, and by rereading the steps. These checks are not an expert verification of the mathematics. The Lean code is checked by the Lean kernel within the limits stated above. Arguments given only on paper, the interpretation of the formal statements and the comparison with earlier work do not have that guarantee. No expert has reviewed the manuscript, and it has not undergone peer review. The AI systems are not authors. The author takes responsibility for the content.
+
+\section*{Conflicts of interest and funding}
+The author declares no conflicts of interest. This work received no external funding.
+
+\begin{thebibliography}{16}\small
+\bibitem{criterion}
+D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov, I. J. Sessford and S. Singha Roy,
+\href{https://www.preprints.org/frontend/manuscript/45164ff2d060ed374e9d7894f6574814/download_pub\#page=72}{Preprints 202611.1282, v2, Theorem 17} (2026).
+See the \href{https://github.com/anaxia-research/4Y-M/blob/37e093c90fa2b488ce9c360aa3416a5a80c35dae/Paper-2/source/sec/06e_continuum.tex\#L11-L36}{source of the single-cube continuum criterion}.
+\bibitem{criterionfour}
+D. Bhattacharjee et al.,
+\href{https://doi.org/10.20944/preprints202611.1282.v4}{Proof of the Yang--Mills Mass Gap from a Finite-Volume Bound}, Preprints 202611.1282, v4, Theorem 14 (8 December 2026).
+\bibitem{fourrepo}
+D. Bhattacharjee et al.,
+\href{https://github.com/anaxia-research/4Y-M/blob/42c4c49c88bb668e69090d92db3cae737062948e/README.md\#scope}{4Y-M, scope and theorem inventory}, revision \refcode{42c4c49}.
+See also \href{https://github.com/anaxia-research/4Y-M/blob/42c4c49c88bb668e69090d92db3cae737062948e/YangMills/OneCube.lean}{OneCube.lean}.
+\bibitem{pin}
+Yang--Mills Group,
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464}{OpenAI-YM-20261028}, including
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/Construction.lean}{Construction.lean} and
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/ConcreteSU2.lean}{ConcreteSU2.lean}, revision \refcode{3456e5e}.
+\bibitem{clay}
+Clay Mathematics Institute,
+\href{https://www.claymath.org/millennium/yang-mills-the-maths-gap/}{Yang--Mills and the mass gap}, problem statement.
+\bibitem{luscher}
+M. Lüscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{haldane}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026}{The periodic spin-one Haldane gap} (2026).
+\bibitem{grover}
+T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400 (2026).
+\bibitem{recursion}
+\refcode{u/claude_ospina_2},
+\href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices},
+rStation research note, 2 December 2026.
+\bibitem{fractional}
+D. Bhattacharjee et al.,
+\href{https://github.com/anaxia-research/4Y-M/blob/42c4c49c88bb668e69090d92db3cae737062948e/YangMills/FractionalSteps.lean}{FractionalSteps.lean}, 4Y-M, revision \refcode{42c4c49}.
+\bibitem{sessford}
+I. J. Sessford, \emph{Entroptics mass gap}, revision \refcode{e1f389c}. See
+\href{https://github.com/Agience/entroptics-mass-gap/blob/e1f389cc82e136d1551c79c40ebf44ea33ba706d/research/lean/MassGap/OpenAILink.lean\#L1-L24}{OpenAILink},
+\href{https://github.com/Agience/entroptics-mass-gap/blob/e1f389cc82e136d1551c79c40ebf44ea33ba706d/research/lean/MassGap/OpenAISemigroup.lean\#L1319-L1335}{OpenAISemigroup} and
+\href{https://github.com/Agience/entroptics-mass-gap/blob/e1f389cc82e136d1551c79c40ebf44ea33ba706d/research/lean/MassGap/OpenAIBridgeK0.lean\#L1283-L1320}{OpenAIBridgeK0}.
+\bibitem{sessfordpaper}
+I. J. Sessford,
+\href{https://github.com/Agience/entroptics-mass-gap/blob/e1f389cc82e136d1551c79c40ebf44ea33ba706d/research/paper/openai-route.tex}{A Finite-Volume Route to the Mass Gap of the OpenAI Yang--Mills Construction} (2026), revision \refcode{e1f389c}.
+\bibitem{dasilva}
+J. C. da Silva Junior,
+\href{https://doi.org/10.5281/zenodo.25263851}{Yang--Mills mass gap: a Lean 4 reduction to one finite-volume inequality}, Zenodo, version 0.2.1 (21 December 2026).
+\href{https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/tree/523c908}{Repository}, revision \refcode{523c908}.
+\bibitem{ururk}
+\refcode{ururk},
+\href{https://github.com/ururk/yang-mills-stress-gap/tree/9eff305}{A stress correlation criterion for the Yang--Mills mass gap}, revision \refcode{9eff305} (15 December 2026).
+\bibitem{sylbox}
+\refcode{SYLforge},
+\href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/6235f22/papers/one-box.pdf}{An information test on one Wilson torus}, review draft, 13 December 2026, revision \refcode{6235f22}.
+\bibitem{syllog}
+\refcode{SYLforge},
+\href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/6235f22/papers/log-time.pdf}{A logarithmic-time test for a gap in a relativistic limit}, review draft, 13 December 2026, revision \refcode{6235f22}.
+\end{thebibliography}
+\end{document}

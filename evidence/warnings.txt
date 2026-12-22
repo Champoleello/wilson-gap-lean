@@ -1,0 +1,119 @@
+CenterCycle.lean:49:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Center.closed_succ`:
+CompactTraceConvergence.lean:29:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.dataValueCompare`:
+ConditionalEndpoint.lean:77:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ConditionalEndpoint.lean:77:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+CycleLimit.lean:10:49: warning: Variable name `hB` is not explicitly referenced.
+ExactGridMove.lean:58:57: warning: 'push_cast' tactic does nothing
+ExactGridMove.lean:70:51: warning: 'push_cast' tactic does nothing
+ExactGridMove.lean:58:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ExactGridMove.lean:58:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ExactGridMove.lean:70:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ExactGridMove.lean:70:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+FiniteMarkedGround.lean:45:4: warning: 'change (o).1 / lam = 1' tactic does nothing
+GaussOrderedWord.lean:21:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.OrderedWord.tapeIntegrand_cont`:
+GaussOrderedWord.lean:40:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.OrderedWord.conv_cont`:
+GaussOrderedWord.lean:46:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.OrderedWord.tape_zero`:
+GaussOrderedWord.lean:80:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.OrderedWord.row_comp`:
+GaussOrderedWord.lean:126:48: warning: This simp argument is unused:
+GaussOrderedWord.lean:239:10: warning: This simp argument is unused:
+GaussOrderedWord.lean:244:10: warning: This simp argument is unused:
+GaussOrderedWord.lean:326:45: warning: This simp argument is unused:
+GaussOrderedWord.lean:328:37: warning: This simp argument is unused:
+GaussOrderedWord.lean:337:43: warning: This simp argument is unused:
+GaussOrderedWord.lean:339:37: warning: This simp argument is unused:
+GaussPhysicalDiagonal.lean:66:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.PhysicalDiagonal.compressionDiagonal`:
+GaussPhysicalDiagonal.lean:107:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.PhysicalDiagonal.compress_pow_apply`:
+GaussPhysicalDiagonal.lean:153:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.PhysicalDiagonal.clean_rep`:
+GaussPhysicalDiagonal.lean:169:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.Packet4.PhysicalDiagonal.cleanSquare`:
+GramGeneralTrace.lean:13:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.matrixWalk_cons`:
+GramL2Factorization.lean:27:37: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+GramL2Factorization.lean:22:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.synthesisAnalysis`:
+GramL2Factorization.lean:27:37: warning: This simp argument is unused:
+GramL2Factorization.lean:29:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.analysisSynthesis`:
+GramL2Factorization.lean:35:56: warning: This simp argument is unused:
+GramL2Factorization.lean:36:49: warning: This simp argument is unused:
+GramL2Factorization.lean:36:60: warning: This simp argument is unused:
+GramL2Factorization.lean:37:18: warning: This simp argument is unused:
+GramL2Factorization.lean:39:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.featureGram_toLp`:
+GramL2Factorization.lean:44:2: warning: 'change ((hp i).toLp (φ i)) x * ((hp j).toLp (φ j)) x = φ i x * φ j x' tactic does nothing
+KernelL2Norm.lean:60:6: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+KernelL2Norm.lean:56:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.featureOperator_positive`:
+KernelL2Norm.lean:72:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+KernelL2Norm.lean:66:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.featureOperator_rep`:
+KernelL2Norm.lean:84:10: warning: This simp argument is unused:
+MarkReadContOnly.lean:20:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.markedLocalCont`:
+MarkReadContOnly.lean:44:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.orientedLinkCont`:
+MarkedFiniteRankCycle.lean:26:11: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+MarkedFiniteRankCycle.lean:32:15: warning: try 'simp' instead of 'simpa'
+MarkedHaarCoefficient.lean:55:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.markedHaarRankOneTrace`:
+MarkedHaarCoefficient.lean:112:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.markedHaarHSEstimate`:
+MarkedHilbertParseval.lean:36:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.markedCleanSpectralArc`:
+MarkedKernelComposition.lean:51:28: warning: Variable name `hb` is not explicitly referenced.
+MarkedKernelLinearity.lean:25:13: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+MarkedKernelLinearity.lean:47:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+MarkedRestCompact.lean:13:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.continuous_restoreMarkedSlice`:
+MarkedSlabOperator.lean:52:0: warning: Definition `markedComplexRowMem` is a proposition; use `theorem` instead of `def`
+MarkedSlabOperator.lean:110:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.markedProductMem`:
+MarkedSlabOperator.lean:155:0: warning: Definition `markedKernelMem` is a proposition; use `theorem` instead of `def`
+MarkedSliceFubini.lean:37:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+MarkedSliceFubini.lean:40:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+MarkedTaylorFeaturePower.lean:14:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.realFeatureKernelSquare`:
+MarkedTraceControl.lean:28:24: warning: This simp argument is unused:
+McircleRectMatch.lean:29:27: warning: This simp argument is unused:
+MinimalClosureStatement.lean:38:5: warning: Variable name `makes` is not explicitly referenced.
+MinimalClosureStatement.lean:38:23: warning: Variable name `hq` is not explicitly referenced.
+MinimalClosureStatement.lean:38:49: warning: Variable name `hs` is not explicitly referenced.
+MinimalClosureStatement.lean:40:5: warning: Variable name `hf` is not explicitly referenced.
+MinimalClosureStatement.lean:41:5: warning: Variable name `hv` is not explicitly referenced.
+MinimalClosureStatement.lean:42:5: warning: Variable name `hPeriod` is not explicitly referenced.
+MinimalClosureStatement.lean:43:5: warning: Variable name `hβ` is not explicitly referenced.
+NativeOpenGaussRaw.lean:97:8: warning: automatically included section variable(s) unused in theorem `_private.NativeOpenGaussRaw.0.YangMills.PurityGap.Packet4.OrderedWord.cutRep`:
+NativeOpenGaussRaw.lean:110:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+NativeOpenGaussRaw.lean:110:44: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+NormBridge.lean:9:23: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+NormBridge.lean:7:0: warning: automatically included section variable(s) unused in theorem `YMThermalHS.Recovery.trace_smul`:
+NormBridge.lean:11:8: warning: automatically included section variable(s) unused in theorem `_private.NormBridge.0.YMThermalHS.Recovery.meanScale`:
+NormBridge.lean:22:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+NormBridge.lean:46:41: warning: 'ring' tactic does nothing
+NormBridge.lean:46:41: warning: this tactic is never executed
+PeriodicMin.lean:190:2: warning: 'change
+PurityGapRectangleIso.lean:39:48: warning: This simp argument is unused:
+PurityGapRectangleIso.lean:39:58: warning: This simp argument is unused:
+PurityGapRectangleIso.lean:47:97: warning: This simp argument is unused:
+PurityGapRectangleIso.lean:47:107: warning: This simp argument is unused:
+PurityGapScalar.lean:23:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+PurityGapWilsonActualCubeEndpoint.lean:54:14: warning: Variable name `ht₀` is not explicitly referenced.
+PurityGapWilsonAnisotropicGround.lean:50:50: warning: Variable name `hP` is not explicitly referenced.
+PurityGapWilsonAnisotropicReplay.lean:250:48: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:250:58: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:258:90: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:258:100: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:403:16: warning: this tactic is never executed
+PurityGapWilsonAnisotropicReplay.lean:403:16: warning: 'congr 10 <;>
+PurityGapWilsonAnisotropicReplay.lean:561:55: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:562:44: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:563:54: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicReplay.lean:564:54: warning: This simp argument is unused:
+PurityGapWilsonAnisotropicSpectralTrial.lean:865:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.an_rankOne_finiteSum_compact`:
+PurityGapWilsonAnisotropicSpectralTrial.lean:887:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+PurityGapWilsonAnisotropicSpectralTrial.lean:881:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.an_rankOne_finiteSum_symmetric`:
+PurityGapWilsonAnisotropicSpectralTrial.lean:931:6: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonAnisotropicSpectralTrial.lean:978:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonAnisotropicSpectralTrial.lean:983:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonAnisotropicSpectralTrial.lean:994:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonAnisotropicSpectralTrial.lean:1089:12: warning: This simp argument is unused:
+PurityGapWilsonCycleReindexV2.lean:19:12: warning: This simp argument is unused:
+PurityGapWilsonDirectionalZeta.lean:32:68: warning: this tactic is never executed
+PurityGapWilsonDirectionalZeta.lean:32:68: warning: 'ring' tactic does nothing
+PurityGapWilsonOperatorCompactV4.lean:12:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.rankOne_finiteSum_compact`:
+PurityGapWilsonOperatorCompactV4.lean:34:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+PurityGapWilsonOperatorCompactV4.lean:28:0: warning: automatically included section variable(s) unused in theorem `YangMills.PurityGap.rankOne_finiteSum_symmetric`:
+PurityGapWilsonOperatorCompactV4.lean:78:6: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonSpectralV3.lean:39:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonSpectralV3.lean:44:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+PurityGapWilsonSpectralV3.lean:55:8: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+SelectedSpectralCuts.lean:47:16: warning: try 'simp' instead of 'simpa'
+SelectedSpectralCuts.lean:46:20: warning: This simp argument is unused:
+SelectedSpectralCuts.lean:105:14: warning: Try `simp at hn` instead of `simpa using hn`
+SpectralStencil.lean:19:8: warning: automatically included section variable(s) unused in theorem `_private.SpectralStencil.0.YMThermalHS.SparseStencil.basis_positive`:
+SpectralThermalBand.lean:12:0: warning: automatically included section variable(s) unused in theorem `YMThermalHS.SparseStencil.band_of_diag_tail`:
