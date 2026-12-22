@@ -33,7 +33,7 @@ def check_files():
     found = set()
     for folder, dirs, files in os.walk(ROOT):
         rel = Path(folder).relative_to(ROOT)
-        dirs[:] = [d for d in dirs if d != '__pycache__' and (rel.parts or d != '.replay')]
+        dirs[:] = [d for d in dirs if d != '__pycache__' and (rel.parts or d not in ('.replay', '.git'))]
         for d in dirs:
             require(not (Path(folder)/d).is_symlink(), 'Symlinked directory: '+d)
         for f in files:
