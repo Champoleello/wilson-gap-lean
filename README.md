@@ -1,6 +1,6 @@
 # From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence
 
-Andrea Lelio Ciampolillo · 1.0.0 · research software and preprint manuscript · December 2026
+Andrea Lelio Ciampolillo · 1.0.1 · research software and preprint manuscript · December 2026
 
 [Paper](paper/p1.pdf) · [LaTeX](paper/p1.tex) · [Italian guide](LEGGIMI.md) · [Reproduction](docs/VERIFICATION.md) · [Origin of the sources](docs/PROVENANCE-SOURCE.md)
 

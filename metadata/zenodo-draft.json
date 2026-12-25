@@ -1,7 +1,7 @@
 {
   "title": "From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence",
   "resource_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "family_name": "Ciampolillo",
@@ -28,5 +28,5 @@
     "https://doi.org/10.20944/preprints202611.1282.v4",
     "https://github.com/Agience/entroptics-mass-gap/blob/e1f389cc82e136d1551c79c40ebf44ea33ba706d/research/paper/openai-route.tex"
   ],
-  "status": "Descriptive metadata for this release. No Zenodo deposit has been made."
+  "status": "Descriptive metadata for this release. Zenodo reads .zenodo.json instead. Version 1.0.1 only adds that file and updates the version labels: code and article are those of 1.0.0."
 }

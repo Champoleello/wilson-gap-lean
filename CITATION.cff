@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Research software. Cite the construction and antecedent criterion separately. See NOTICE and docs/PROVENANCE-SOURCE.md."
 title: "From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/Champoleello/wilson-gap-lean"
 authors:
   - family-names: "Ciampolillo"

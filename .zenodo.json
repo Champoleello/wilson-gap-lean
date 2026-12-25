@@ -1,0 +1,38 @@
+{
+  "title": "From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence",
+  "upload_type": "software",
+  "version": "1.0.1",
+  "creators": [
+    {
+      "name": "Ciampolillo, Andrea Lelio",
+      "affiliation": "University of Turin"
+    }
+  ],
+  "description": "<p>Lean 4 source code (237 modules), with verification logs, a replay script and an accompanying manuscript.</p><p>The code formalizes a conditional statement about SU(2) Wilson lattice gauge theory on the OpenAI Yang-Mills construction (repository yang-mills-group/OpenAI-YM-20261028, revision 3456e5e). If a purity defect of finite periodic boxes, psi = 2 log Z(2P,P) - log Z(2P,2P), is at most 1/4097 at bounded physical size, uniformly in all large volumes and all fine cutoffs, then every phase of the construction has a spectral gap above the vacuum. This uniform bound is assumed, not proved. This record does not prove the Yang-Mills mass gap.</p><p>What is new and what is not. The criterion, the threshold 1/4097 and the original rate log(63/32)/t0 are due to Bhattacharjee et al. The qualitative conclusion is not new: the Lean repository of J. C. da Silva Junior (doi:10.5281/zenodo.25263851) already derives a gap and a single phase from the same defect under a weaker threshold. This record adds an independent formalization, an explicit improved lower bound for SU(2) under the same test, and an equivalence with a total-variation test on two opposite slices of one torus. No optimality is claimed.</p><p>Use of generative AI. AI use in this work is substantial and affects every part of it. The mathematical proofs, the Lean code, the manuscript and the documentation were produced with generative AI systems, under the direction of the author.</p><ul><li>Astra 6.3 and Claude Opus 5.6: proofs, Lean code and text. Claude Opus 5.6 was also used to check statements and documents, to prepare the final revision and to draft this description.</li><li>OpenAI Codex: extensions, replay software, literature comparison and writing.</li></ul><p>The author is an undergraduate physics student and not a specialist in this field. The author managed the AI systems, directed them where possible, and checked the output by comparing the systems with one another, rerunning Lean and rereading the steps. The AI systems are not authors. The author takes responsibility for the content.</p><p>Verification status. The author's recorded local run checked all 237 modules with Lean 4.32.0, and a separate AI-assisted run recompiled all 237. Lean checks the formal proofs. It does not check whether the formal statements express the intended mathematics and physics, the arguments given only on paper, or the comparison with earlier work. No expert has reviewed this work, and it has not been peer reviewed.</p><p>Licenses. Original software: Apache-2.0. Manuscript (paper/): CC BY 4.0. Bundled third-party sources keep their own licenses, listed in the NOTICE file.</p>",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Wilson lattice gauge theory",
+    "conditional spectral gap",
+    "SU(2)",
+    "transfer matrix",
+    "Yang–Mills"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://github.com/yang-mills-group/OpenAI-YM-20261028"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.20944/preprints202611.1282.v4"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.5281/zenodo.25263851"
+    }
+  ]
+}

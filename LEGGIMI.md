@@ -1,6 +1,6 @@
 # Dalla purezza Wilson alla lacuna spettrale in ogni fase
 
-Andrea Lelio Ciampolillo · 1.0.0 · dicembre 2026
+Andrea Lelio Ciampolillo · 1.0.1 · dicembre 2026
 
 [Articolo in inglese](paper/p1.pdf) · [Sorgente LaTeX](paper/p1.tex) · [Mappa dei teoremi](README.md) · [Verifiche](docs/VERIFICATION.md)
 
