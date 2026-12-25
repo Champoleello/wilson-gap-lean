@@ -2,6 +2,8 @@
 
 Andrea Lelio Ciampolillo · 1.0.1 · dicembre 2026
 
+Archiviato su Zenodo: [doi:10.5281/zenodo.25632167](https://doi.org/10.5281/zenodo.25632167) (versione 1.0.1). Il DOI per tutte le versioni è [10.5281/zenodo.25632166](https://doi.org/10.5281/zenodo.25632166). Per citare questo lavoro, vedi [CITATION.cff](CITATION.cff).
+
 [Articolo in inglese](paper/p1.pdf) · [Sorgente LaTeX](paper/p1.tex) · [Mappa dei teoremi](README.md) · [Verifiche](docs/VERIFICATION.md)
 
 ## P1 6/6 è un’implicazione condizionale

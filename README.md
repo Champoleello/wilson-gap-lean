@@ -2,6 +2,8 @@
 
 Andrea Lelio Ciampolillo · 1.0.1 · research software and preprint manuscript · December 2026
 
+Archived on Zenodo: [doi:10.5281/zenodo.25632167](https://doi.org/10.5281/zenodo.25632167) (version 1.0.1). The DOI for all versions is [10.5281/zenodo.25632166](https://doi.org/10.5281/zenodo.25632166). To cite this work, see [CITATION.cff](CITATION.cff).
+
 [Paper](paper/p1.pdf) · [LaTeX](paper/p1.tex) · [Italian guide](LEGGIMI.md) · [Reproduction](docs/VERIFICATION.md) · [Origin of the sources](docs/PROVENANCE-SOURCE.md)
 
 ## Result

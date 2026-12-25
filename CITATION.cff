@@ -3,6 +3,8 @@ message: "Research software. Cite the construction and antecedent criterion sepa
 title: "From Wilson purity to phasewise spectral gaps in Lean: an independent formalization with an improved SU(2) rate and a single-torus equivalence"
 type: software
 version: "1.0.1"
+doi: 10.5281/zenodo.25632167
+date-released: 2026-12-25
 repository-code: "https://github.com/Champoleello/wilson-gap-lean"
 authors:
   - family-names: "Ciampolillo"
